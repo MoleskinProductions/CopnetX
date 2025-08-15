@@ -1,0 +1,1038 @@
+│ │                │   │   │   'readoutside': {'type': 'Toggle', 'help': 'Adds contributions from pixels outside of the image. This depends on the border '+67},                 │
+│ │                │   │   │   'units': {'type': 'Menu', 'help': "The unit of measurement used to determine the size of the blur effect's radius.", 'menu': ['image', 'Image', 'pixels', 'Pixels']},                                                                     │
+│ │                │   │   │   'size_pixel': {'type': 'Float', 'help': "The size of the blur effect's radius in image space or pixels, which the Units p"+21},                   │
+│ │                │   │   │   'size': {'type': 'Float', 'help': "The size of the blur effect's radius in image space or pixels, which the Units p"+21},                         │
+│ │                │   │   │   'scalesx': {'type': 'Float', 'help': 'Scales the blur radius for a specific axis.'},       
+│ │                │   │   │   'scalesy': {'type': 'Float', 'help': 'Scales the blur radius for a specific axis.'}        
+│ │                │   │   },     
+│ │                │   │   'nameComponents': ['', '', 'blur', ''],                                                        
+│ │                │   │   'namespaceOrder': ['blur'],                                                                    
+│ │                │   │   'description': 'blur node used in the Unknown context.',                                       
+│ │                │   │   'isGenerator': False,                                                                          
+│ │                │   │   'minNumInputs': 0,                                                                             
+│ │                │   │   'maxNumInputs': 2,                                                                             
+│ │                │   │   'local_variables': ['CH', 'CHOPMOTIONSAMPLES', 'F', 'FEND', 'FF', 'FPS', 'FSTART', 'IA', 'IM', 'IT', ... +22],                                        │
+│ │                │   │   'local_attributes': ['ropstart', 'finc', 'ropend', 'ropinc', 'rfend', 'Time', 'fend', 'fstart', 'Frame', 'roppath', ... +4],                          │
+│ │                │   │   'tags': ['filter', 'gaussian', 'soften'],                                                      
+│ │                │   │   ... +7 
+│ │                │   },         
+│ │                │   'bokeh': { 
+│ │                │   │   'parms': {                                                                                     
+│ │                │   │   │   'signature': {'type': 'String', 'help': 'The layer type that the source accepts.'},        
+│ │                │   │   │   'filterbokeh': {'type': 'Toggle', 'help': 'The aperture map can be filtered to give a higher quality Bokeh effect.'},                             │
+│ │                │   │   │   'filter': {'type': 'Menu', 'help': 'The aperture map can be filtered to give a higher quality Bokeh effect.', 'menu': ['point', 'Point', 'bilinear', 'Bilinear', 'box', 'Box', 'triangle', 'Bartlett', 'cubic', 'Catmull-Rom', ... +4]},      │                                     │
+│ │                │   │   │   'mask': {'type': 'Float', 'help': 'The amount of the new value to mix in with the original value. Higher values mix'+149},                        │
+│ │                │   │   │   'scopergb': {'type': 'Int', 'help': 'None'},                                               
+│ │                │   │   │   'radius': {'type': 'Float', 'help': 'The maximum radius of the bokeh effect, in pixels. This can be expensive for a l'+50},                       │
+│ │                │   │   │   'bokehgain': {'type': 'Float', 'help': "The aperture mask is normalized so the Bokeh doesn't change the total brightness"+75},                    │
+│ │                │   │   │   'bokehres': {'type': 'Int', 'help': 'The aperture layer is resampled to this resolution. This speeds up filtering of '+68}                        │
+│ │                │   │   },     
+│ │                │   │   'nameComponents': ['', '', 'bokeh', ''],                                                       
+│ │                │   │   'namespaceOrder': ['bokeh'],                                                                   
+│ │                │   │   'description': 'bokeh node used in the Unknown context.',                                      
+│ │                │   │   'isGenerator': False,                                                                          
+│ │                │   │   'minNumInputs': 1,                                                                             
+│ │                │   │   'maxNumInputs': 4,                                                                             
+│ │                │   │   'local_variables': ['CH', 'CHOPMOTIONSAMPLES', 'F', 'FEND', 'FF', 'FPS', 'FSTART', 'IA', 'IM', 'IT', ... +22],                                        │
+│ │                │   │   'local_attributes': ['ropstart', 'finc', 'ropend', 'ropinc', 'rfend', 'Time', 'fend', 'fstart', 'Frame', 'roppath', ... +4],                          │
+│ │                │   │   'tags': ['aperture', 'defocus', 'filter', 'scatter'],                                          
+│ │                │   │   ... +7 
+│ │                │   },         
+│ │                │   'boundrect': {                                                                                     
+│ │                │   │   'parms': {                                                                                     
+│ │                │   │   │   'side': {'type': 'Menu', 'help': 'The values contained by the bounding rectangle.', 'menu': ['less', 'Below Threshold', 'greater', 'Above Threshold']},                                                                                   │
+│ │                │   │   │   'threshold': {'type': 'Float', 'help': 'The value to compare with to determine if a pixel should expand the bounding rec'+7},                     │
+│ │                │   │   │   'fg': {'type': 'Float', 'help': 'The output mask is set to this value inside the bounding rectangle.'},                                           │
+│ │                │   │   │   'bg': {'type': 'Float', 'help': 'The output mask is set to this value outside the bounding rectangle.'},                                          │
+│ │                │   │   │   'geounits': {'type': 'Menu', 'help': "The unit of measurement that the generated geoemtry's points represent.", 'menu': ['image', 'Image', 'texture', 'Texture', 'pixel', 'Pixel']}                                                       │
+│ │                │   │   },     
+│ │                │   │   'nameComponents': ['', '', 'boundrect', ''],                                                   
+│ │                │   │   'namespaceOrder': ['boundrect'],                                                               
+│ │                │   │   'description': 'boundrect node used in the Unknown context.',                                  
+│ │                │   │   'isGenerator': False,                                                                          
+│ │                │   │   'minNumInputs': 1,                                                                             
+│ │                │   │   'maxNumInputs': 1,                                                                             
+│ │                │   │   'local_variables': ['CH', 'CHOPMOTIONSAMPLES', 'F', 'FEND', 'FF', 'FPS', 'FSTART', 'IA', 'IM', 'IT', ... +22],                                        │
+│ │                │   │   'local_attributes': ['ropstart', 'finc', 'ropend', 'ropinc', 'rfend', 'Time', 'fend', 'fstart', 'Frame', 'roppath', ... +4],                          │
+│ │                │   │   'tags': ['general'],                                                                           
+│ │                │   │   ... +7 
+│ │                │   },         
+│ │                │   'bright': {
+│ │                │   │   'parms': {                                                                                     
+│ │                │   │   │   'signature': {'type': 'String', 'help': 'The layer type that the source accepts.'},        
+│ │                │   │   │   'mask': {'type': 'Float', 'help': 'The amount of the new value to mix in with the original value. Higher values mix'+149},                        │
+│ │                │   │   │   'scopergba': {'type': 'Int', 'help': 'None'},                                              
+│ │                │   │   │   'bright': {'type': 'Float', 'help': 'The scale factor to control how bright or dim the layer is. Higher values increa'+56},                       │
+│ │                │   │   │   'brighttintr': {'type': 'Float', 'help': 'The tint (color) to apply to the Brightness of the layer.'},                                            │
+│ │                │   │   │   'brighttintg': {'type': 'Float', 'help': 'The tint (color) to apply to the Brightness of the layer.'},                                            │
+│ │                │   │   │   'brighttintb': {'type': 'Float', 'help': 'The tint (color) to apply to the Brightness of the layer.'},                                            │
+│ │                │   │   │   'shift': {'type': 'Float', 'help': "The amount to increase or decrease the layer's pixel value. Higher values increa"+104},                       │
+│ │                │   │   │   'shifttintr': {'type': 'Float', 'help': "The tint (color) to apply to the layer's pixel value."},    │
+│ │                │   │   │   'shifttintg': {'type': 'Float', 'help': "The tint (color) to apply to the layer's pixel value."},    │
+│ │                │   │   │   ... +1                                                                                     
+│ │                │   │   },     
+│ │                │   │   'nameComponents': ['', '', 'bright', ''],                                                      
+│ │                │   │   'namespaceOrder': ['bright'],                                                                  
+│ │                │   │   'description': 'bright node used in the Unknown context.',                                     
+│ │                │   │   'isGenerator': False,                                                                          
+│ │                │   │   'minNumInputs': 0,                                                                             
+│ │                │   │   'maxNumInputs': 4,                                                                             
+│ │                │   │   'local_variables': ['CH', 'CHOPMOTIONSAMPLES', 'F', 'FEND', 'FF', 'FPS', 'FSTART', 'IA', 'IM', 'IT', ... +22],                                        │
+│ │                │   │   'local_attributes': ['ropstart', 'finc', 'ropend', 'ropinc', 'rfend', 'Time', 'fend', 'fstart', 'Frame', 'roppath', ... +4],                          │
+│ │                │   │   'tags': ['general'],                                                                           
+│ │                │   │   ... +7 
+│ │                │   },         
+│ │                │   ... +147   
+│ │                }              
+│ │    out_graph = 'graph.json'   
+│ │         rois = '/media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/copnetx_scaffold/copnetx/da'+20                  
+│ │          srt = '/media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/test_1/srt1.srt'                                 
+│ │        video = '/media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/test_1/vid1.mp4'                                 
+│ ╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────                                   │
+                                     
+│ /media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/copnetx_scaffold/copnetx/pipeline/langgraph_flow.py:125 in run_flow           
+                                     
+│   122 │   │   │    debug_frames: int = 50) -> GlobalState:                                                                         
+│   123 │   graph = build_flow(models, nodes_db, video_path, fps, frames_dir, srt_path, rois_pat                                     
+│   124 │   app = graph.compile()            
+│ ❱ 125 │   out = app.invoke(GlobalState())  
+│   126 │   if isinstance(out, dict):        
+│   127 │   │   out = GlobalState(**out)     
+│   128 │   return out                       
+                                     
+│ ╭───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── locals ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮                                     │
+│ │          app = <langgraph.graph.state.CompiledStateGraph object at 0x7856835f3e60>                                    
+│ │        debug = False          
+│ │ debug_frames = 50             
+│ │          fps = 2.0            
+│ │   frames_dir = '.copnetx/frames'                                                                                      
+│ │        graph = <langgraph.graph.state.StateGraph object at 0x7856835f3b00>                                            
+│ │       models = {'vision': 'qwen2-vl:7b', 'structure': 'llama3.1:8b', 'harmonizer': 'llama3.1:8b', 'reasoner': 'llama3.1:8b'}    │
+│ │     nodes_db = {              
+│ │                │   'autostereogram': {                                                                                
+│ │                │   │   'parms': {                                                                                     
+│ │                │   │   │   'scalex': {'type': 'Float', 'help': 'The sampling frequency of the source image. Higher values increase the amount th'+117},                      │
+│ │                │   │   │   'scaley': {'type': 'Float', 'help': 'The sampling frequency of the source image. Higher values increase the amount th'+117},                      │
+│ │                │   │   │   'depthrangex': {'type': 'Float', 'help': 'The range to clamp the values in the depth image to for stability. Incoming dept'+88},                  │
+│ │                │   │   │   'depthrangey': {'type': 'Float', 'help': 'The range to clamp the values in the depth image to for stability. Incoming dept'+88},                  │
+│ │                │   │   │   'border': {'type': 'Menu', 'help': "The sampling behavior outside of the incoming layer's boundaries. Automatically "+34, 'menu': ['mirror', 'Mirror', 'wrap', 'Wrap']},                                                                  │
+│ │                │   │   │   'recenter': {'type': 'Toggle', 'help': 'Distorts outwards from the center, producing a symmetric result. When off, this '+51}                     │
+│ │                │   │   },     
+│ │                │   │   'nameComponents': ['', '', 'autostereogram', ''],                                              
+│ │                │   │   'namespaceOrder': ['autostereogram'],                                                          
+│ │                │   │   'description': 'autostereogram node used in the Unknown context.',                             
+│ │                │   │   'isGenerator': False,                                                                          
+│ │                │   │   'minNumInputs': 0,                                                                             
+│ │                │   │   'maxNumInputs': 2,                                                                             
+│ │                │   │   'local_variables': ['CH', 'CHOPMOTIONSAMPLES', 'F', 'FEND', 'FF', 'FPS', 'FSTART', 'IA', 'IM', 'IT', ... +22],                                        │
+│ │                │   │   'local_attributes': ['ropstart', 'finc', 'ropend', 'ropinc', 'rfend', 'Time', 'fend', 'fstart', 'Frame', 'roppath', ... +4],                          │
+│ │                │   │   'tags': ['generator'],                                                                         
+│ │                │   │   ... +7 
+│ │                │   },         
+│ │                │   'average': {                                                                                       
+│ │                │   │   'parms': {'signature': {'type': 'String', 'help': 'The layer type that the source accepts.'}}, 
+│ │                │   │   'nameComponents': ['', '', 'average', ''],                                                     
+│ │                │   │   'namespaceOrder': ['average'],                                                                 
+│ │                │   │   'description': 'average node used in the Unknown context.',                                    
+│ │                │   │   'isGenerator': False,                                                                          
+│ │                │   │   'minNumInputs': 0,                                                                             
+│ │                │   │   'maxNumInputs': 2048,                                                                          
+│ │                │   │   'local_variables': ['CH', 'CHOPMOTIONSAMPLES', 'F', 'FEND', 'FF', 'FPS', 'FSTART', 'IA', 'IM', 'IT', ... +22],                                        │
+│ │                │   │   'local_attributes': ['ropstart', 'finc', 'ropend', 'ropinc', 'rfend', 'Time', 'fend', 'fstart', 'Frame', 'roppath', ... +4],                          │
+│ │                │   │   'tags': ['composite', 'mean', 'merge', 'mix'],                                                 
+│ │                │   │   ... +7 
+│ │                │   },         
+│ │                │   'blend': { 
+│ │                │   │   'parms': {                                                                                     
+│ │                │   │   │   'signature': {'type': 'String', 'help': 'The layer type that the source accepts.'},        
+│ │                │   │   │   'mask': {'type': 'Float', 'help': 'The amount of the new value to mix in with the original value. Higher values mix'+149},                        │
+│ │                │   │   │   'scopergba': {'type': 'Int', 'help': 'None'},                                              
+│ │                │   │   │   'mode': {                                                                                  
+│ │                │   │   │   │   'type': 'Menu',                                                                        
+│ │                │   │   │   │   'help': 'Specifies the global compositing operation.',                                 
+│ │                │   │   │   │   'menu': ['blend', 'Blend', 'over', '![COP_over]Over', 'under', '![COP_under]Under', 'add', '![COP_add]Add', 'subtract', '![COP_subtract]Subtract', ... +36]                                                                           │
+│ │                │   │   │   }, 
+│ │                │   │   │   'alpha': {'type': 'Toggle', 'help': 'For RGBA layers, you can process the blending operation per-component or by usin'+189},                      │
+│ │                │   │   │   'swap': {'type': 'Toggle', 'help': 'Swaps the values of the foreground and background. This is useful for non-commut'+110}                        │
+│ │                │   │   },     
+│ │                │   │   'nameComponents': ['', '', 'blend', ''],                                                       
+│ │                │   │   'namespaceOrder': ['blend'],                                                                   
+│ │                │   │   'description': 'blend node used in the Unknown context.',                                      
+│ │                │   │   'isGenerator': False,                                                                          
+│ │                │   │   'minNumInputs': 0,                                                                             
+│ │                │   │   'maxNumInputs': 3,                                                                             
+│ │                │   │   'local_variables': ['CH', 'CHOPMOTIONSAMPLES', 'F', 'FEND', 'FF', 'FPS', 'FSTART', 'IA', 'IM', 'IT', ... +22],                                        │
+│ │                │   │   'local_attributes': ['ropstart', 'finc', 'ropend', 'ropinc', 'rfend', 'Time', 'fend', 'fstart', 'Frame', 'roppath', ... +4],                          │
+│ │                │   │   'tags': ['add', 'composite', 'merge', 'multiply', 'over', 'screen', 'under'],                  
+│ │                │   │   ... +7 
+│ │                │   },         
+│ │                │   'block_begin': {                                                                                   
+│ │                │   │   'parms': {'blockpath': {'type': 'String', 'help': "The path to the Block End COP that's the final and closing node of this block. T"+77}, 'ports': {'type': 'Folder', 'help': 'The number of inputs to this block.'}},                            │                                     │
+│ │                │   │   'nameComponents': ['', '', 'block_begin', ''],                                                 
+│ │                │   │   'namespaceOrder': ['block_begin'],                                                             
+│ │                │   │   'description': 'block_begin node used in the Unknown context.',                                
+│ │                │   │   'isGenerator': True,                                                                           
+│ │                │   │   'minNumInputs': 0,                                                                             
+│ │                │   │   'maxNumInputs': 2048,                                                                          
+│ │                │   │   'local_variables': ['CH', 'CHOPMOTIONSAMPLES', 'F', 'FEND', 'FF', 'FPS', 'FSTART', 'IA', 'IM', 'IT', ... +22],                                        │
+│ │                │   │   'local_attributes': ['ropstart', 'finc', 'ropend', 'ropinc', 'rfend', 'Time', 'fend', 'fstart', 'Frame', 'roppath', ... +4],                          │
+│ │                │   │   'tags': ['general'],                                                                           
+│ │                │   │   ... +7 
+│ │                │   },         
+│ │                │   'block_end': {                                                                                     
+│ │                │   │   'parms': {                                                                                     
+│ │                │   │   │   'docompile': {'type': 'Toggle', 'help': 'Compiles the block when its outputs need to be cooked. This is more efficient, b'+69},                   │
+│ │                │   │   │   'slapcomp': {'type': 'Toggle', 'help': 'Makes this block available to use for slap comp in the Solaris viewport.'},                               │
+│ │                │   │   │   'slapcompcameraspace': {'type': 'Toggle', 'help': 'When Register as Slap Comp Block is on, this controls where the incoming layers '+225},        │
+│ │                │   │   │   'slapcompaddaovs': {'type': 'Button', 'help': "When Register as Slap Comp Block is on, this populates the block's output list w"+47},             │
+│ │                │   │   │   'ports': {'type': 'Folder', 'help': 'The number of outputs for this block.'}               
+│ │                │   │   },     
+│ │                │   │   'nameComponents': ['', '', 'block_end', ''],                                                   
+│ │                │   │   'namespaceOrder': ['block_end'],                                                               
+│ │                │   │   'description': 'block_end node used in the Unknown context.',                                  
+│ │                │   │   'isGenerator': True,                                                                           
+│ │                │   │   'minNumInputs': 0,                                                                             
+│ │                │   │   'maxNumInputs': 2048,                                                                          
+│ │                │   │   'local_variables': ['CH', 'CHOPMOTIONSAMPLES', 'F', 'FEND', 'FF', 'FPS', 'FSTART', 'IA', 'IM', 'IT', ... +22],                                        │
+│ │                │   │   'local_attributes': ['ropstart', 'finc', 'ropend', 'ropinc', 'rfend', 'Time', 'fend', 'fstart', 'Frame', 'roppath', ... +4],                          │
+│ │                │   │   'tags': ['general'],                                                                           
+│ │                │   │   ... +7 
+│ │                │   },         
+│ │                │   'blocktogeo': {                                                                                    
+│ │                │   │   'parms': {'blockpath': {'type': 'String', 'help': "The path to the Block End COP that's the final and closing node of the block tha"+33}},            │
+│ │                │   │   'nameComponents': ['', '', 'blocktogeo', ''],                                                  
+│ │                │   │   'namespaceOrder': ['blocktogeo'],                                                              
+│ │                │   │   'description': 'blocktogeo node used in the Unknown context. Represents a 3D geometry container '+17,    │
+│ │                │   │   'isGenerator': False,                                                                          
+│ │                │   │   'minNumInputs': 0,                                                                             
+│ │                │   │   'maxNumInputs': 0,                                                                             
+│ │                │   │   'local_variables': ['CH', 'CHOPMOTIONSAMPLES', 'F', 'FEND', 'FF', 'FPS', 'FSTART', 'IA', 'IM', 'IT', ... +22],                                        │
+│ │                │   │   'local_attributes': ['ropstart', 'finc', 'ropend', 'ropinc', 'rfend', 'Time', 'fend', 'fstart', 'Frame', 'roppath', ... +4],                          │
+│ │                │   │   'tags': ['3d', 'general', 'geometry', 'sop_container'],                                        
+│ │                │   │   ... +7 
+│ │                │   },         
+│ │                │   'blur': {  
+│ │                │   │   'parms': {                                                                                     
+│ │                │   │   │   'filter': {'type': 'Menu', 'help': 'The filter to blur the image with. See Filters for more information.', 'menu': ['box', 'Box', 'gaussian', 'Gaussian']},                                                                               │
+│ │                │   │   │   'readoutside': {'type': 'Toggle', 'help': 'Adds contributions from pixels outside of the image. This depends on the border '+67},                 │
+│ │                │   │   │   'units': {'type': 'Menu', 'help': "The unit of measurement used to determine the size of the blur effect's radius.", 'menu': ['image', 'Image', 'pixels', 'Pixels']},                                                                     │
+│ │                │   │   │   'size_pixel': {'type': 'Float', 'help': "The size of the blur effect's radius in image space or pixels, which the Units p"+21},                   │
+│ │                │   │   │   'size': {'type': 'Float', 'help': "The size of the blur effect's radius in image space or pixels, which the Units p"+21},                         │
+│ │                │   │   │   'scalesx': {'type': 'Float', 'help': 'Scales the blur radius for a specific axis.'},       
+│ │                │   │   │   'scalesy': {'type': 'Float', 'help': 'Scales the blur radius for a specific axis.'}        
+│ │                │   │   },     
+│ │                │   │   'nameComponents': ['', '', 'blur', ''],                                                        
+│ │                │   │   'namespaceOrder': ['blur'],                                                                    
+│ │                │   │   'description': 'blur node used in the Unknown context.',                                       
+│ │                │   │   'isGenerator': False,                                                                          
+│ │                │   │   'minNumInputs': 0,                                                                             
+│ │                │   │   'maxNumInputs': 2,                                                                             
+│ │                │   │   'local_variables': ['CH', 'CHOPMOTIONSAMPLES', 'F', 'FEND', 'FF', 'FPS', 'FSTART', 'IA', 'IM', 'IT', ... +22],                                        │
+│ │                │   │   'local_attributes': ['ropstart', 'finc', 'ropend', 'ropinc', 'rfend', 'Time', 'fend', 'fstart', 'Frame', 'roppath', ... +4],                          │
+│ │                │   │   'tags': ['filter', 'gaussian', 'soften'],                                                      
+│ │                │   │   ... +7 
+│ │                │   },         
+│ │                │   'bokeh': { 
+│ │                │   │   'parms': {                                                                                     
+│ │                │   │   │   'signature': {'type': 'String', 'help': 'The layer type that the source accepts.'},        
+│ │                │   │   │   'filterbokeh': {'type': 'Toggle', 'help': 'The aperture map can be filtered to give a higher quality Bokeh effect.'},                             │
+│ │                │   │   │   'filter': {'type': 'Menu', 'help': 'The aperture map can be filtered to give a higher quality Bokeh effect.', 'menu': ['point', 'Point', 'bilinear', 'Bilinear', 'box', 'Box', 'triangle', 'Bartlett', 'cubic', 'Catmull-Rom', ... +4]},      │                                     │
+│ │                │   │   │   'mask': {'type': 'Float', 'help': 'The amount of the new value to mix in with the original value. Higher values mix'+149},                        │
+│ │                │   │   │   'scopergb': {'type': 'Int', 'help': 'None'},                                               
+│ │                │   │   │   'radius': {'type': 'Float', 'help': 'The maximum radius of the bokeh effect, in pixels. This can be expensive for a l'+50},                       │
+│ │                │   │   │   'bokehgain': {'type': 'Float', 'help': "The aperture mask is normalized so the Bokeh doesn't change the total brightness"+75},                    │
+│ │                │   │   │   'bokehres': {'type': 'Int', 'help': 'The aperture layer is resampled to this resolution. This speeds up filtering of '+68}                        │
+│ │                │   │   },     
+│ │                │   │   'nameComponents': ['', '', 'bokeh', ''],                                                       
+│ │                │   │   'namespaceOrder': ['bokeh'],                                                                   
+│ │                │   │   'description': 'bokeh node used in the Unknown context.',                                      
+│ │                │   │   'isGenerator': False,                                                                          
+│ │                │   │   'minNumInputs': 1,                                                                             
+│ │                │   │   'maxNumInputs': 4,                                                                             
+│ │                │   │   'local_variables': ['CH', 'CHOPMOTIONSAMPLES', 'F', 'FEND', 'FF', 'FPS', 'FSTART', 'IA', 'IM', 'IT', ... +22],                                        │
+│ │                │   │   'local_attributes': ['ropstart', 'finc', 'ropend', 'ropinc', 'rfend', 'Time', 'fend', 'fstart', 'Frame', 'roppath', ... +4],                          │
+│ │                │   │   'tags': ['aperture', 'defocus', 'filter', 'scatter'],                                          
+│ │                │   │   ... +7 
+│ │                │   },         
+│ │                │   'boundrect': {                                                                                     
+│ │                │   │   'parms': {                                                                                     
+│ │                │   │   │   'side': {'type': 'Menu', 'help': 'The values contained by the bounding rectangle.', 'menu': ['less', 'Below Threshold', 'greater', 'Above Threshold']},                                                                                   │
+│ │                │   │   │   'threshold': {'type': 'Float', 'help': 'The value to compare with to determine if a pixel should expand the bounding rec'+7},                     │
+│ │                │   │   │   'fg': {'type': 'Float', 'help': 'The output mask is set to this value inside the bounding rectangle.'},                                           │
+│ │                │   │   │   'bg': {'type': 'Float', 'help': 'The output mask is set to this value outside the bounding rectangle.'},                                          │
+│ │                │   │   │   'geounits': {'type': 'Menu', 'help': "The unit of measurement that the generated geoemtry's points represent.", 'menu': ['image', 'Image', 'texture', 'Texture', 'pixel', 'Pixel']}                                                       │
+│ │                │   │   },     
+│ │                │   │   'nameComponents': ['', '', 'boundrect', ''],                                                   
+│ │                │   │   'namespaceOrder': ['boundrect'],                                                               
+│ │                │   │   'description': 'boundrect node used in the Unknown context.',                                  
+│ │                │   │   'isGenerator': False,                                                                          
+│ │                │   │   'minNumInputs': 1,                                                                             
+│ │                │   │   'maxNumInputs': 1,                                                                             
+│ │                │   │   'local_variables': ['CH', 'CHOPMOTIONSAMPLES', 'F', 'FEND', 'FF', 'FPS', 'FSTART', 'IA', 'IM', 'IT', ... +22],                                        │
+│ │                │   │   'local_attributes': ['ropstart', 'finc', 'ropend', 'ropinc', 'rfend', 'Time', 'fend', 'fstart', 'Frame', 'roppath', ... +4],                          │
+│ │                │   │   'tags': ['general'],                                                                           
+│ │                │   │   ... +7 
+│ │                │   },         
+│ │                │   'bright': {
+│ │                │   │   'parms': {                                                                                     
+│ │                │   │   │   'signature': {'type': 'String', 'help': 'The layer type that the source accepts.'},        
+│ │                │   │   │   'mask': {'type': 'Float', 'help': 'The amount of the new value to mix in with the original value. Higher values mix'+149},                        │
+│ │                │   │   │   'scopergba': {'type': 'Int', 'help': 'None'},                                              
+│ │                │   │   │   'bright': {'type': 'Float', 'help': 'The scale factor to control how bright or dim the layer is. Higher values increa'+56},                       │
+│ │                │   │   │   'brighttintr': {'type': 'Float', 'help': 'The tint (color) to apply to the Brightness of the layer.'},                                            │
+│ │                │   │   │   'brighttintg': {'type': 'Float', 'help': 'The tint (color) to apply to the Brightness of the layer.'},                                            │
+│ │                │   │   │   'brighttintb': {'type': 'Float', 'help': 'The tint (color) to apply to the Brightness of the layer.'},                                            │
+│ │                │   │   │   'shift': {'type': 'Float', 'help': "The amount to increase or decrease the layer's pixel value. Higher values increa"+104},                       │
+│ │                │   │   │   'shifttintr': {'type': 'Float', 'help': "The tint (color) to apply to the layer's pixel value."},    │
+│ │                │   │   │   'shifttintg': {'type': 'Float', 'help': "The tint (color) to apply to the layer's pixel value."},    │
+│ │                │   │   │   ... +1                                                                                     
+│ │                │   │   },     
+│ │                │   │   'nameComponents': ['', '', 'bright', ''],                                                      
+│ │                │   │   'namespaceOrder': ['bright'],                                                                  
+│ │                │   │   'description': 'bright node used in the Unknown context.',                                     
+│ │                │   │   'isGenerator': False,                                                                          
+│ │                │   │   'minNumInputs': 0,                                                                             
+│ │                │   │   'maxNumInputs': 4,                                                                             
+│ │                │   │   'local_variables': ['CH', 'CHOPMOTIONSAMPLES', 'F', 'FEND', 'FF', 'FPS', 'FSTART', 'IA', 'IM', 'IT', ... +22],                                        │
+│ │                │   │   'local_attributes': ['ropstart', 'finc', 'ropend', 'ropinc', 'rfend', 'Time', 'fend', 'fstart', 'Frame', 'roppath', ... +4],                          │
+│ │                │   │   'tags': ['general'],                                                                           
+│ │                │   │   ... +7 
+│ │                │   },         
+│ │                │   ... +147   
+│ │                }              
+│ │    rois_path = '/media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/copnetx_scaffold/copnetx/da'+20                  
+│ │     srt_path = '/media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/test_1/srt1.srt'                                 
+│ │   video_path = '/media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/test_1/vid1.mp4'                                 
+│ ╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────                                   │
+                                     
+│ /media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/copnetx_scaffold/.venv/lib/python3.12/site-packages/langgraph/pregel/main.py:3026 in invoke                                
+                                     
+│   3023 │   │   chunks: list[dict[str, Any] | Any] = []                                          ╭────────────────────────────────────────────────────────────────────────────────────────────────── locals ──────────────────────────────────────────────────────────────────────────────────────────────────╮   │
+│   3024 │   │   interrupts: list[Interrupt] = []                    chunk = ('values', {'frames': [], 'graph': GraphDoc(nodes=[], edges=[], notes=[], meta={'created_at': 1755054249.212268}), 'pending_queries': [], 'discrepancy_report': [], 'confidence': 0.0}) │   │
+│   3025 │   │                                                      chunks = [] 
+│ ❱ 3026 │   │   for chunk in self.stream(                          config = None         │
+│   3027 │   │   │   input,                                        context = None         │
+│   3028 │   │   │   config,                                    durability = None         │
+│   3029 │   │   │   context=context,                                input = GlobalState(frames=[], graph=GraphDoc(nodes=[], edges=[], notes=[], meta={'created_at': 1755054249.212268}), pending_queries=[], discrepancy_report=[], confidence=0.0)                 │   │
+│                                                          interrupt_after = None         │
+│                                                         interrupt_before = None         │
+│                                                               interrupts = [] 
+│                                                                   kwargs = {} 
+│                                                                   latest = {'frames': [], 'graph': GraphDoc(nodes=[], edges=[], notes=[], meta={'created_at': 1755054249.212268}), 'pending_queries': [], 'discrepancy_report': [], 'confidence': 0.0}             │   │
+│                                                                     mode = 'values'     │
+│                                                              output_keys = ['frames', 'graph', 'pending_queries', 'discrepancy_report', 'confidence']                                                                        │
+│                                                                  payload = {'frames': [], 'graph': GraphDoc(nodes=[], edges=[], notes=[], meta={'created_at': 1755054249.212268}), 'pending_queries': [], 'discrepancy_report': [], 'confidence': 0.0}             │   │
+│                                                               print_mode = () 
+│                                                                     self = <langgraph.graph.state.CompiledStateGraph object at 0x7856835f3e60>                                                                               │
+│                                                              stream_mode = 'values'     │
+  ╰───────────────────────────────────────────────────────────────── │
+                                     
+│ /media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/copnetx_scaffold/.venv/lib/python3.12/site-packages/langgraph/pregel/main.py:2647 in stream                                
+                                     
+│   2644 │   │   │   │   while loop.tick():  
+│   2645 │   │   │   │   │   for task in loop.match_cached_writes():                                                                 
+│   2646 │   │   │   │   │   │   loop.output_writes(task.id, task.writes, cached=True)                                               
+│ ❱ 2647 │   │   │   │   │   for _ in runner.tick(                                                                                   
+│   2648 │   │   │   │   │   │   [t for t in loop.tasks.values() if not t.writes],                                                   
+│   2649 │   │   │   │   │   │   timeout=self.step_timeout,                                                                          
+│   2650 │   │   │   │   │   │   get_waiter=get_waiter,                                                                              
+                                     
+│ ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── locals ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮                                │
+│ │                 _ = None      
+│ │             cache = None      
+│ │  callback_manager = <langchain_core.callbacks.manager.CallbackManager object at 0x785686cb81a0>                       
+│ │ checkpoint_during = None      
+│ │      checkpointer = None      
+│ │            config = {'tags': [], 'metadata': ChainMap({}), 'callbacks': None, 'recursion_limit': 25, 'configurable': {'__pregel_runtime': Runtime(context=None, store=None, stream_writer=<function Pregel.stream.<locals>.stream_writer at 0x7856834263e0>, previous=None)}} │                                │
+│ │           context = None      
+│ │             debug = None      
+│ │        durability = None      
+│ │       durability_ = 'async'   
+│ │        get_waiter = None      
+│ │             input = GlobalState(frames=[], graph=GraphDoc(nodes=[], edges=[], notes=[], meta={'created_at': 1755054249.212268}), pending_queries=[], discrepancy_report=[], confidence=0.0)                                                                          │
+│ │   interrupt_after = None      
+│ │  interrupt_after_ = []        
+│ │  interrupt_before = None      
+│ │ interrupt_before_ = []        
+│ │            kwargs = {}        
+│ │              loop = <langgraph.pregel._loop.SyncPregelLoop object at 0x785686e9c3b0>                                  
+│ │       output_keys = ['frames', 'graph', 'pending_queries', 'discrepancy_report', 'confidence']                        
+│ │    parent_runtime = Runtime(context=None, store=None, stream_writer=<function _no_op_stream_writer at 0x785686564220>, previous=None)                                        │
+│ │        print_mode = ()        
+│ │       run_manager = <langchain_core.callbacks.manager.CallbackManagerForChainRun object at 0x785686656180>            
+│ │            runner = <langgraph.pregel._runner.PregelRunner object at 0x78568340bc80>                                  
+│ │           runtime = Runtime(context=None, store=None, stream_writer=<function Pregel.stream.<locals>.stream_writer at 0x7856834263e0>, previous=None)                        │
+│ │              self = <langgraph.graph.state.CompiledStateGraph object at 0x7856835f3e60>                               
+│ │             store = None      
+│ │            stream = <langgraph._internal._queue.SyncQueue object at 0x7856834084a0>                                   
+│ │       stream_mode = ['updates', 'values']                                                                             
+│ │      stream_modes = {'updates', 'values'}                                                                             
+│ │         subgraphs = False     
+│ ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────                              │
+                                     
+│ /media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/copnetx_scaffold/.venv/lib/python3.12/site-packages/langgraph/pregel/_runner.py:162 in tick                                
+                                     
+│   159 │   │   elif len(tasks) == 1 and timeout is None and get_waiter is None:                                                     
+│   160 │   │   │   t = tasks[0]             
+│   161 │   │   │   try:                     
+│ ❱ 162 │   │   │   │   run_with_retry(      
+│   163 │   │   │   │   │   t,               
+│   164 │   │   │   │   │   retry_policy,    
+│   165 │   │   │   │   │   configurable={   
+                                     
+│ ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── locals ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮ │
+│ │       futures = {}            
+│ │    get_waiter = None          
+│ │       reraise = True          
+│ │  retry_policy = None          
+│ │ schedule_task = <bound method SyncPregelLoop.accept_push of <langgraph.pregel._loop.SyncPregelLoop object at 0x785686e9c3b0>>   │
+│ │          self = <langgraph.pregel._runner.PregelRunner object at 0x78568340bc80>                                      
+│ │             t = PregelExecutableTask(                                                                                 
+│ │                 │   name='vision',                                                                                    
+│ │                 │   input=GlobalState(frames=[], graph=GraphDoc(nodes=[], edges=[], notes=[], meta={'created_at': 1755054249.212268}), pending_queries=[], discrepancy_report=[], confidence=0.0),                                                                   │
+│ │                 │   proc=<langgraph._internal._runnable.RunnableSeq object at 0x7856834440e0>,                        
+│ │                 │   writes=deque([('__error__', TesseractError(-8, 'Image too small to scale!! (1x36 vs min width of 3) Line cannot be recognized!! Image too small to scale!! (1x36 vs min width of 3) Line cannot be recognized!!'))]),                            │
+│ │                 │   config={  
+│ │                 │   │   'configurable': {                                                                             
+│ │                 │   │   │   '__pregel_runtime': Runtime(context=None, store=None, stream_writer=<function Pregel.stream.<locals>.stream_writer at 0x7856834263e0>, previous=None),                                                                                   │
+│ │                 │   │   │   '__pregel_task_id': 'a8e8a606-ba42-289f-22b2-93b9013486cd',                               
+│ │                 │   │   │   '__pregel_send': <built-in method extend of collections.deque object at 0x785683440130>,  
+│ │                 │   │   │   '__pregel_read': functools.partial(<function local_read at 0x785686564f40>, PregelScratchpad(step=1, stop=25, call_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x78568340be50>, interrupt_counter=<langgraph.pregel._algo.LazyAtomicCounter object at            │ │
+│ │                 0x78568340be80>, get_null_resume=<function _scratchpad.<locals>.get_null_resume at 0x7856834267a0>, resume=[], subgraph_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x78568340bf40>), {'frames': <langgraph.channels.last_value.LastValue object at 0x78568343a8c0>,         │ │
+│ │                 'graph': <langgraph.channels.last_value.LastValue object at 0x78568343a900>, 'pending_queries': <langgraph.channels.last_value.LastValue object at 0x78568343a940>, 'discrepancy_report': <langgraph.channels.last_value.LastValue object at 0x78568343a980>, 'confidence':                  │ │
+│ │                 <langgraph.channels.last_value.LastValue object at 0x78568343a9c0>, '__start__': <langgraph.channels.ephemeral_value.EphemeralValue object at 0x78568343a800>, '__pregel_tasks': <langgraph.channels.topic.Topic object at 0x78568343aa00>, 'branch:to:vision':                              │ │
+│ │                 <langgraph.channels.ephemeral_value.EphemeralValue object at 0x78568341e700>, 'branch:to:structure': <langgraph.channels.ephemeral_value.EphemeralValue object at 0x785683daee80>, 'branch:to:harmonizer': <langgraph.channels.ephemeral_value.EphemeralValue object at 0x78568343aac0>,     │ │
+│ │                 'branch:to:reasoner': <langgraph.channels.ephemeral_value.EphemeralValue object at 0x78568343a5c0>}, {}, PregelTaskWrites(path=('__pregel_pull', 'vision'), name='vision', writes=deque([('__error__', TesseractError(-8, 'Image too small to scale!! (1x36 vs min width of 3) Line cannot   │ │
+│ │                 be recognized!! Image too small to scale!! (1x36 vs min width of 3) Line cannot be recognized!!'))]), triggers=('branch:to:vision',))),                      │
+│ │                 │   │   │   '__pregel_checkpointer': None,                                                            
+│ │                 │   │   │   'checkpoint_map': {'': '1f077f22-e689-6b23-8000-5e5b40e0e5b0'},                           
+│ │                 │   │   │   'checkpoint_id': None,                                                                    
+│ │                 │   │   │   'checkpoint_ns': 'vision:a8e8a606-ba42-289f-22b2-93b9013486cd',                           
+│ │                 │   │   │   '__pregel_scratchpad': PregelScratchpad(                                                  
+│ │                 │   │   │   │   step=1,                                                                               
+│ │                 │   │   │   │   stop=25,                                                                              
+│ │                 │   │   │   │   call_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x78568340be50>,     
+│ │                 │   │   │   │   interrupt_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x78568340be80>,
+│ │                 │   │   │   │   get_null_resume=<function _scratchpad.<locals>.get_null_resume at 0x7856834267a0>,    
+│ │                 │   │   │   │   resume=[],                                                                            
+│ │                 │   │   │   │   subgraph_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x78568340bf40>  
+│ │                 │   │   │   ) 
+│ │                 │   │   },    
+│ │                 │   │   'metadata': {'langgraph_step': 1, 'langgraph_node': 'vision', 'langgraph_triggers': ('branch:to:vision',), 'langgraph_path': ('__pregel_pull', 'vision'), 'langgraph_checkpoint_ns': 'vision:a8e8a606-ba42-289f-22b2-93b9013486cd'},         │
+│ │                 │   │   'callbacks': <langchain_core.callbacks.manager.CallbackManager object at 0x785683444080>,     
+│ │                 │   │   'run_name': 'vision'                                                                          
+│ │                 │   },        
+│ │                 │   triggers=('branch:to:vision',),                                                                   
+│ │                 │   retry_policy=(),                                                                                  
+│ │                 │   cache_key=None,                                                                                   
+│ │                 │   id='a8e8a606-ba42-289f-22b2-93b9013486cd',                                                        
+│ │                 │   path=('__pregel_pull', 'vision'),                                                                 
+│ │                 │   writers=[ 
+│ │                 │   │   ChannelWrite<...,...,branch:to:structure>(tags=None, recurse=True, explode_args=False, func_accepts={'config': ('N/A', <class 'inspect._empty'>)}, writes=(ChannelWriteTupleEntry(mapper=<function CompiledStateGraph.attach_node.<locals>._get_updates at 0x785683516fc0>,          │ │
+│ │                 value=<object object at 0x78568957a1a0>, static=None), ChannelWriteTupleEntry(mapper=<function _control_branch at 0x7856865a2340>, value=<object object at 0x78568957a1a0>, static=[]), ChannelWriteEntry(channel='branch:to:structure', value=None, skip_none=False, mapper=None)))         │ │
+│ │                 │   ],        
+│ │                 │   subgraphs=[]                                                                                      
+│ │                 )             
+│ │         tasks = (             
+│ │                 │   PregelExecutableTask(                                                                             
+│ │                 │   │   name='vision',                                                                                
+│ │                 │   │   input=GlobalState(frames=[], graph=GraphDoc(nodes=[], edges=[], notes=[], meta={'created_at': 1755054249.212268}), pending_queries=[], discrepancy_report=[], confidence=0.0),                                                               │
+│ │                 │   │   proc=<langgraph._internal._runnable.RunnableSeq object at 0x7856834440e0>,                    
+│ │                 │   │   writes=deque([('__error__', TesseractError(-8, 'Image too small to scale!! (1x36 vs min width of 3) Line cannot be recognized!! Image too small to scale!! (1x36 vs min width of 3) Line cannot be recognized!!'))]),                        │
+│ │                 │   │   config={                                                                                      
+│ │                 │   │   │   'configurable': {                                                                         
+│ │                 │   │   │   │   '__pregel_runtime': Runtime(context=None, store=None, stream_writer=<function Pregel.stream.<locals>.stream_writer at 0x7856834263e0>, previous=None),                                                                               │
+│ │                 │   │   │   │   '__pregel_task_id': 'a8e8a606-ba42-289f-22b2-93b9013486cd',                           
+│ │                 │   │   │   │   '__pregel_send': <built-in method extend of collections.deque object at 0x785683440130>,        │
+│ │                 │   │   │   │   '__pregel_read': functools.partial(<function local_read at 0x785686564f40>, PregelScratchpad(step=1, stop=25, call_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x78568340be50>, interrupt_counter=<langgraph.pregel._algo.LazyAtomicCounter object at        │ │
+│ │                 0x78568340be80>, get_null_resume=<function _scratchpad.<locals>.get_null_resume at 0x7856834267a0>, resume=[], subgraph_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x78568340bf40>), {'frames': <langgraph.channels.last_value.LastValue object at 0x78568343a8c0>,         │ │
+│ │                 'graph': <langgraph.channels.last_value.LastValue object at 0x78568343a900>, 'pending_queries': <langgraph.channels.last_value.LastValue object at 0x78568343a940>, 'discrepancy_report': <langgraph.channels.last_value.LastValue object at 0x78568343a980>, 'confidence':                  │ │
+│ │                 <langgraph.channels.last_value.LastValue object at 0x78568343a9c0>, '__start__': <langgraph.channels.ephemeral_value.EphemeralValue object at 0x78568343a800>, '__pregel_tasks': <langgraph.channels.topic.Topic object at 0x78568343aa00>, 'branch:to:vision':                              │ │
+│ │                 <langgraph.channels.ephemeral_value.EphemeralValue object at 0x78568341e700>, 'branch:to:structure': <langgraph.channels.ephemeral_value.EphemeralValue object at 0x785683daee80>, 'branch:to:harmonizer': <langgraph.channels.ephemeral_value.EphemeralValue object at 0x78568343aac0>,     │ │
+│ │                 'branch:to:reasoner': <langgraph.channels.ephemeral_value.EphemeralValue object at 0x78568343a5c0>}, {}, PregelTaskWrites(path=('__pregel_pull', 'vision'), name='vision', writes=deque([('__error__', TesseractError(-8, 'Image too small to scale!! (1x36 vs min width of 3) Line cannot   │ │
+│ │                 be recognized!! Image too small to scale!! (1x36 vs min width of 3) Line cannot be recognized!!'))]), triggers=('branch:to:vision',))),                      │
+│ │                 │   │   │   │   '__pregel_checkpointer': None,                                                        
+│ │                 │   │   │   │   'checkpoint_map': {'': '1f077f22-e689-6b23-8000-5e5b40e0e5b0'},                       
+│ │                 │   │   │   │   'checkpoint_id': None,                                                                
+│ │                 │   │   │   │   'checkpoint_ns': 'vision:a8e8a606-ba42-289f-22b2-93b9013486cd',                       
+│ │                 │   │   │   │   '__pregel_scratchpad': PregelScratchpad(                                              
+│ │                 │   │   │   │   │   step=1,                                                                           
+│ │                 │   │   │   │   │   stop=25,                                                                          
+│ │                 │   │   │   │   │   call_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x78568340be50>, 
+│ │                 │   │   │   │   │   interrupt_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x78568340be80>,      │
+│ │                 │   │   │   │   │   get_null_resume=<function _scratchpad.<locals>.get_null_resume at 0x7856834267a0>,
+│ │                 │   │   │   │   │   resume=[],                                                                        
+│ │                 │   │   │   │   │   subgraph_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x78568340bf40>        │
+│ │                 │   │   │   │   )                                                                                     
+│ │                 │   │   │   },
+│ │                 │   │   │   'metadata': {'langgraph_step': 1, 'langgraph_node': 'vision', 'langgraph_triggers': ('branch:to:vision',), 'langgraph_path': ('__pregel_pull', 'vision'), 'langgraph_checkpoint_ns': 'vision:a8e8a606-ba42-289f-22b2-93b9013486cd'},     │
+│ │                 │   │   │   'callbacks': <langchain_core.callbacks.manager.CallbackManager object at 0x785683444080>, 
+│ │                 │   │   │   'run_name': 'vision'                                                                      
+│ │                 │   │   },    
+│ │                 │   │   triggers=('branch:to:vision',),                                                               
+│ │                 │   │   retry_policy=(),                                                                              
+│ │                 │   │   cache_key=None,                                                                               
+│ │                 │   │   id='a8e8a606-ba42-289f-22b2-93b9013486cd',                                                    
+│ │                 │   │   path=('__pregel_pull', 'vision'),                                                             
+│ │                 │   │   writers=[                                                                                     
+│ │                 │   │   │   ChannelWrite<...,...,branch:to:structure>(tags=None, recurse=True, explode_args=False, func_accepts={'config': ('N/A', <class 'inspect._empty'>)}, writes=(ChannelWriteTupleEntry(mapper=<function CompiledStateGraph.attach_node.<locals>._get_updates at 0x785683516fc0>,      │ │
+│ │                 value=<object object at 0x78568957a1a0>, static=None), ChannelWriteTupleEntry(mapper=<function _control_branch at 0x7856865a2340>, value=<object object at 0x78568957a1a0>, static=[]), ChannelWriteEntry(channel='branch:to:structure', value=None, skip_none=False, mapper=None)))         │ │
+│ │                 │   │   ],    
+│ │                 │   │   subgraphs=[]                                                                                  
+│ │                 │   ),        
+│ │                 )             
+│ │            tb = <traceback object at 0x785683385fc0>                                                                  
+│ │       timeout = None          
+│ ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ │
+                                     
+│ /media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/copnetx_scaffold/.venv/lib/python3.12/site-packages/langgraph/pregel/_retry.py:42 in run_with_retry                        
+                                     
+│    39 │   │   │   # clear any writes from previous attempts                                                                        
+│    40 │   │   │   task.writes.clear()      
+│    41 │   │   │   # run the task           
+│ ❱  42 │   │   │   return task.proc.invoke(task.input, config)                                                                      
+│    43 │   │   except ParentCommand as exc: 
+│    44 │   │   │   ns: str = config[CONF][CONFIG_KEY_CHECKPOINT_NS]                                                                 
+│    45 │   │   │   cmd = exc.args[0]        
+                                     
+│ ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── locals ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮ │
+│ │     attempts = 0              
+│ │       config = {              
+│ │                │   'configurable': {                                                                                  
+│ │                │   │   '__pregel_runtime': Runtime(context=None, store=None, stream_writer=<function Pregel.stream.<locals>.stream_writer at 0x7856834263e0>, previous=None),│
+│ │                │   │   '__pregel_task_id': 'a8e8a606-ba42-289f-22b2-93b9013486cd',                                    
+│ │                │   │   '__pregel_send': <built-in method extend of collections.deque object at 0x785683440130>,       
+│ │                │   │   '__pregel_read': functools.partial(<function local_read at 0x785686564f40>, PregelScratchpad(step=1, stop=25, call_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x78568340be50>, interrupt_counter=<langgraph.pregel._algo.LazyAtomicCounter object at                 │ │
+│ │                0x78568340be80>, get_null_resume=<function _scratchpad.<locals>.get_null_resume at 0x7856834267a0>, resume=[], subgraph_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x78568340bf40>), {'frames': <langgraph.channels.last_value.LastValue object at 0x78568343a8c0>, 'graph': │ │
+│ │                <langgraph.channels.last_value.LastValue object at 0x78568343a900>, 'pending_queries': <langgraph.channels.last_value.LastValue object at 0x78568343a940>, 'discrepancy_report': <langgraph.channels.last_value.LastValue object at 0x78568343a980>, 'confidence':                            │ │
+│ │                <langgraph.channels.last_value.LastValue object at 0x78568343a9c0>, '__start__': <langgraph.channels.ephemeral_value.EphemeralValue object at 0x78568343a800>, '__pregel_tasks': <langgraph.channels.topic.Topic object at 0x78568343aa00>, 'branch:to:vision':                               │ │
+│ │                <langgraph.channels.ephemeral_value.EphemeralValue object at 0x78568341e700>, 'branch:to:structure': <langgraph.channels.ephemeral_value.EphemeralValue object at 0x785683daee80>, 'branch:to:harmonizer': <langgraph.channels.ephemeral_value.EphemeralValue object at 0x78568343aac0>,      │ │
+│ │                'branch:to:reasoner': <langgraph.channels.ephemeral_value.EphemeralValue object at 0x78568343a5c0>}, {}, PregelTaskWrites(path=('__pregel_pull', 'vision'), name='vision', writes=deque([('__error__', TesseractError(-8, 'Image too small to scale!! (1x36 vs min width of 3) Line cannot be │ │
+│ │                recognized!! Image too small to scale!! (1x36 vs min width of 3) Line cannot be recognized!!'))]), triggers=('branch:to:vision',))),                          │
+│ │                │   │   '__pregel_checkpointer': None,                                                                 
+│ │                │   │   'checkpoint_map': {'': '1f077f22-e689-6b23-8000-5e5b40e0e5b0'},                                
+│ │                │   │   'checkpoint_id': None,                                                                         
+│ │                │   │   'checkpoint_ns': 'vision:a8e8a606-ba42-289f-22b2-93b9013486cd',                                
+│ │                │   │   '__pregel_scratchpad': PregelScratchpad(                                                       
+│ │                │   │   │   step=1,                                                                                    
+│ │                │   │   │   stop=25,                                                                                   
+│ │                │   │   │   call_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x78568340be50>,          
+│ │                │   │   │   interrupt_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x78568340be80>,     
+│ │                │   │   │   get_null_resume=<function _scratchpad.<locals>.get_null_resume at 0x7856834267a0>,         
+│ │                │   │   │   resume=[],                                                                                 
+│ │                │   │   │   subgraph_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x78568340bf40>       
+│ │                │   │   ),     
+│ │                │   │   '__pregel_call': functools.partial(<function _call at 0x785686596160>, <weakref at 0x78568343ed90; to 'PregelExecutableTask' at 0x7856835b1010>, retry_policy=None, futures=<weakref at 0x78568343ed40; to 'FuturesDict' at 0x78568343d860>, schedule_task=<bound method              │ │
+│ │                SyncPregelLoop.accept_push of <langgraph.pregel._loop.SyncPregelLoop object at 0x785686e9c3b0>>, submit=<weakref at 0x7856834160d0; to 'BackgroundExecutor' at 0x7856864e38c0>)                                                                       │
+│ │                │   },         
+│ │                │   'metadata': {'langgraph_step': 1, 'langgraph_node': 'vision', 'langgraph_triggers': ('branch:to:vision',), 'langgraph_path': ('__pregel_pull', 'vision'), 'langgraph_checkpoint_ns': 'vision:a8e8a606-ba42-289f-22b2-93b9013486cd'},              │
+│ │                │   'callbacks': <langchain_core.callbacks.manager.CallbackManager object at 0x785683444080>,          
+│ │                │   'run_name': 'vision'                                                                               
+│ │                }              
+│ │ configurable = {              
+│ │                │   '__pregel_call': functools.partial(<function _call at 0x785686596160>, <weakref at 0x78568343ed90; to 'PregelExecutableTask' at 0x7856835b1010>, retry_policy=None, futures=<weakref at 0x78568343ed40; to 'FuturesDict' at 0x78568343d860>, schedule_task=<bound method                  │ │
+│ │                SyncPregelLoop.accept_push of <langgraph.pregel._loop.SyncPregelLoop object at 0x785686e9c3b0>>, submit=<weakref at 0x7856834160d0; to 'BackgroundExecutor' at 0x7856864e38c0>)                                                                       │
+│ │                }              
+│ │ retry_policy = None           
+│ │         task = PregelExecutableTask(                                                                                  
+│ │                │   name='vision',                                                                                     
+│ │                │   input=GlobalState(frames=[], graph=GraphDoc(nodes=[], edges=[], notes=[], meta={'created_at': 1755054249.212268}), pending_queries=[], discrepancy_report=[], confidence=0.0),                                                                    │
+│ │                │   proc=<langgraph._internal._runnable.RunnableSeq object at 0x7856834440e0>,                         
+│ │                │   writes=deque([('__error__', TesseractError(-8, 'Image too small to scale!! (1x36 vs min width of 3) Line cannot be recognized!! Image too small to scale!! (1x36 vs min width of 3) Line cannot be recognized!!'))]),                             │
+│ │                │   config={   
+│ │                │   │   'configurable': {                                                                              
+│ │                │   │   │   '__pregel_runtime': Runtime(context=None, store=None, stream_writer=<function Pregel.stream.<locals>.stream_writer at 0x7856834263e0>, previous=None),                                                                                    │
+│ │                │   │   │   '__pregel_task_id': 'a8e8a606-ba42-289f-22b2-93b9013486cd',                                
+│ │                │   │   │   '__pregel_send': <built-in method extend of collections.deque object at 0x785683440130>,   
+│ │                │   │   │   '__pregel_read': functools.partial(<function local_read at 0x785686564f40>, PregelScratchpad(step=1, stop=25, call_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x78568340be50>, interrupt_counter=<langgraph.pregel._algo.LazyAtomicCounter object at             │ │
+│ │                0x78568340be80>, get_null_resume=<function _scratchpad.<locals>.get_null_resume at 0x7856834267a0>, resume=[], subgraph_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x78568340bf40>), {'frames': <langgraph.channels.last_value.LastValue object at 0x78568343a8c0>, 'graph': │ │
+│ │                <langgraph.channels.last_value.LastValue object at 0x78568343a900>, 'pending_queries': <langgraph.channels.last_value.LastValue object at 0x78568343a940>, 'discrepancy_report': <langgraph.channels.last_value.LastValue object at 0x78568343a980>, 'confidence':                            │ │
+│ │                <langgraph.channels.last_value.LastValue object at 0x78568343a9c0>, '__start__': <langgraph.channels.ephemeral_value.EphemeralValue object at 0x78568343a800>, '__pregel_tasks': <langgraph.channels.topic.Topic object at 0x78568343aa00>, 'branch:to:vision':                               │ │
+│ │                <langgraph.channels.ephemeral_value.EphemeralValue object at 0x78568341e700>, 'branch:to:structure': <langgraph.channels.ephemeral_value.EphemeralValue object at 0x785683daee80>, 'branch:to:harmonizer': <langgraph.channels.ephemeral_value.EphemeralValue object at 0x78568343aac0>,      │ │
+│ │                'branch:to:reasoner': <langgraph.channels.ephemeral_value.EphemeralValue object at 0x78568343a5c0>}, {}, PregelTaskWrites(path=('__pregel_pull', 'vision'), name='vision', writes=deque([('__error__', TesseractError(-8, 'Image too small to scale!! (1x36 vs min width of 3) Line cannot be │ │
+│ │                recognized!! Image too small to scale!! (1x36 vs min width of 3) Line cannot be recognized!!'))]), triggers=('branch:to:vision',))),                          │
+│ │                │   │   │   '__pregel_checkpointer': None,                                                             
+│ │                │   │   │   'checkpoint_map': {'': '1f077f22-e689-6b23-8000-5e5b40e0e5b0'},                            
+│ │                │   │   │   'checkpoint_id': None,                                                                     
+│ │                │   │   │   'checkpoint_ns': 'vision:a8e8a606-ba42-289f-22b2-93b9013486cd',                            
+│ │                │   │   │   '__pregel_scratchpad': PregelScratchpad(                                                   
+│ │                │   │   │   │   step=1,                                                                                
+│ │                │   │   │   │   stop=25,                                                                               
+│ │                │   │   │   │   call_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x78568340be50>,      
+│ │                │   │   │   │   interrupt_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x78568340be80>, 
+│ │                │   │   │   │   get_null_resume=<function _scratchpad.<locals>.get_null_resume at 0x7856834267a0>,     
+│ │                │   │   │   │   resume=[],                                                                             
+│ │                │   │   │   │   subgraph_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x78568340bf40>   
+│ │                │   │   │   )  
+│ │                │   │   },     
+│ │                │   │   'metadata': {'langgraph_step': 1, 'langgraph_node': 'vision', 'langgraph_triggers': ('branch:to:vision',), 'langgraph_path': ('__pregel_pull', 'vision'), 'langgraph_checkpoint_ns': 'vision:a8e8a606-ba42-289f-22b2-93b9013486cd'},          │
+│ │                │   │   'callbacks': <langchain_core.callbacks.manager.CallbackManager object at 0x785683444080>,      
+│ │                │   │   'run_name': 'vision'                                                                           
+│ │                │   },         
+│ │                │   triggers=('branch:to:vision',),                                                                    
+│ │                │   retry_policy=(),                                                                                   
+│ │                │   cache_key=None,                                                                                    
+│ │                │   id='a8e8a606-ba42-289f-22b2-93b9013486cd',                                                         
+│ │                │   path=('__pregel_pull', 'vision'),                                                                  
+│ │                │   writers=[  
+│ │                │   │   ChannelWrite<...,...,branch:to:structure>(tags=None, recurse=True, explode_args=False, func_accepts={'config': ('N/A', <class 'inspect._empty'>)}, writes=(ChannelWriteTupleEntry(mapper=<function CompiledStateGraph.attach_node.<locals>._get_updates at 0x785683516fc0>,           │ │
+│ │                value=<object object at 0x78568957a1a0>, static=None), ChannelWriteTupleEntry(mapper=<function _control_branch at 0x7856865a2340>, value=<object object at 0x78568957a1a0>, static=[]), ChannelWriteEntry(channel='branch:to:structure', value=None, skip_none=False, mapper=None)))          │ │
+│ │                │   ],         
+│ │                │   subgraphs=[]                                                                                       
+│ │                )              
+│ ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ │
+                                     
+│ /media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/copnetx_scaffold/.venv/lib/python3.12/site-packages/langgraph/_internal/_runnable.py:657 in invoke                         
+                                     
+│   654 │   │   │   │   │   │   run = None   
+│   655 │   │   │   │   │   # run in context 
+│   656 │   │   │   │   │   with set_config_context(config, run) as context:                                                         
+│ ❱ 657 │   │   │   │   │   │   input = context.run(step.invoke, input, config, **kwargs)                                            
+│   658 │   │   │   │   else:                
+│   659 │   │   │   │   │   input = step.invoke(input, config)                                                                       
+│   660 │   │   # finish the root run        
+                                     
+│ ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── locals ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮ │
+│ │ callback_manager = <langchain_core.callbacks.manager.CallbackManager object at 0x785683444080>                        
+│ │           config = {          
+│ │                    │   'configurable': {                                                                              
+│ │                    │   │   '__pregel_runtime': Runtime(context=None, store=None, stream_writer=<function Pregel.stream.<locals>.stream_writer at 0x7856834263e0>, previous=None),                                                                                    │
+│ │                    │   │   '__pregel_task_id': 'a8e8a606-ba42-289f-22b2-93b9013486cd',                                
+│ │                    │   │   '__pregel_send': <built-in method extend of collections.deque object at 0x785683440130>,   
+│ │                    │   │   '__pregel_read': functools.partial(<function local_read at 0x785686564f40>, PregelScratchpad(step=1, stop=25, call_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x78568340be50>, interrupt_counter=<langgraph.pregel._algo.LazyAtomicCounter object at             │ │
+│ │                    0x78568340be80>, get_null_resume=<function _scratchpad.<locals>.get_null_resume at 0x7856834267a0>, resume=[], subgraph_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x78568340bf40>), {'frames': <langgraph.channels.last_value.LastValue object at 0x78568343a8c0>,      │ │
+│ │                    'graph': <langgraph.channels.last_value.LastValue object at 0x78568343a900>, 'pending_queries': <langgraph.channels.last_value.LastValue object at 0x78568343a940>, 'discrepancy_report': <langgraph.channels.last_value.LastValue object at 0x78568343a980>, 'confidence':               │ │
+│ │                    <langgraph.channels.last_value.LastValue object at 0x78568343a9c0>, '__start__': <langgraph.channels.ephemeral_value.EphemeralValue object at 0x78568343a800>, '__pregel_tasks': <langgraph.channels.topic.Topic object at 0x78568343aa00>, 'branch:to:vision':                           │ │
+│ │                    <langgraph.channels.ephemeral_value.EphemeralValue object at 0x78568341e700>, 'branch:to:structure': <langgraph.channels.ephemeral_value.EphemeralValue object at 0x785683daee80>, 'branch:to:harmonizer': <langgraph.channels.ephemeral_value.EphemeralValue object at 0x78568343aac0>,  │ │
+│ │                    'branch:to:reasoner': <langgraph.channels.ephemeral_value.EphemeralValue object at 0x78568343a5c0>}, {}, PregelTaskWrites(path=('__pregel_pull', 'vision'), name='vision', writes=deque([('__error__', TesseractError(-8, 'Image too small to scale!! (1x36 vs min width of 3) Line       │ │
+│ │                    cannot be recognized!! Image too small to scale!! (1x36 vs min width of 3) Line cannot be recognized!!'))]), triggers=('branch:to:vision',))),            │
+│ │                    │   │   '__pregel_checkpointer': None,                                                             
+│ │                    │   │   'checkpoint_map': {'': '1f077f22-e689-6b23-8000-5e5b40e0e5b0'},                            
+│ │                    │   │   'checkpoint_id': None,                                                                     
+│ │                    │   │   'checkpoint_ns': 'vision:a8e8a606-ba42-289f-22b2-93b9013486cd',                            
+│ │                    │   │   '__pregel_scratchpad': PregelScratchpad(                                                   
+│ │                    │   │   │   step=1,                                                                                
+│ │                    │   │   │   stop=25,                                                                               
+│ │                    │   │   │   call_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x78568340be50>,      
+│ │                    │   │   │   interrupt_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x78568340be80>, 
+│ │                    │   │   │   get_null_resume=<function _scratchpad.<locals>.get_null_resume at 0x7856834267a0>,     
+│ │                    │   │   │   resume=[],                                                                             
+│ │                    │   │   │   subgraph_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x78568340bf40>   
+│ │                    │   │   ), 
+│ │                    │   │   '__pregel_call': functools.partial(<function _call at 0x785686596160>, <weakref at 0x78568343ed90; to 'PregelExecutableTask' at 0x7856835b1010>, retry_policy=None, futures=<weakref at 0x78568343ed40; to 'FuturesDict' at 0x78568343d860>, schedule_task=<bound method          │ │
+│ │                    SyncPregelLoop.accept_push of <langgraph.pregel._loop.SyncPregelLoop object at 0x785686e9c3b0>>, submit=<weakref at 0x7856834160d0; to 'BackgroundExecutor' at 0x7856864e38c0>)                                                                   │
+│ │                    │   },     
+│ │                    │   'metadata': {'langgraph_step': 1, 'langgraph_node': 'vision', 'langgraph_triggers': ('branch:to:vision',), 'langgraph_path': ('__pregel_pull', 'vision'), 'langgraph_checkpoint_ns': 'vision:a8e8a606-ba42-289f-22b2-93b9013486cd'},          │
+│ │                    │   'callbacks': <langchain_core.callbacks.manager.CallbackManager object at 0x785683444290>       
+│ │                    }          
+│ │          context = <_contextvars.Context object at 0x78568343bd00>                                                    
+│ │                h = <langchain_core.tracers.langchain.LangChainTracer object at 0x785683c55bb0>                        
+│ │                i = 0          
+│ │            input = GlobalState(frames=[], graph=GraphDoc(nodes=[], edges=[], notes=[], meta={'created_at': 1755054249.212268}), pending_queries=[], discrepancy_report=[], confidence=0.0)                                                                           │
+│ │           kwargs = {}         
+│ │              run = RunTree(   
+│ │                    │   id=UUID('efdf0ea9-4e3a-4971-82d4-db0bbd43e3e7'),                                               
+│ │                    │   name='vision',                                                                                 
+│ │                    │   start_time=datetime.datetime(2025, 8, 13, 3, 4, 9, 288512, tzinfo=datetime.timezone.utc),      
+│ │                    │   run_type='chain',                                                                              
+│ │                    │   end_time=datetime.datetime(2025, 8, 13, 3, 4, 55, 111028, tzinfo=datetime.timezone.utc),       
+│ │                    │   extra={
+│ │                    │   │   'metadata': {'langgraph_step': 1, 'langgraph_node': 'vision', 'langgraph_triggers': ('branch:to:vision',), 'langgraph_path': ('__pregel_pull', 'vision'), 'langgraph_checkpoint_ns': 'vision:a8e8a606-ba42-289f-22b2-93b9013486cd', 'revision_id': '4d57394-dirty'},              │ │
+│ │                    │   │   'runtime': {                                                                               
+│ │                    │   │   │   'sdk': 'langsmith-py',                                                                 
+│ │                    │   │   │   'sdk_version': '0.4.13',                                                               
+│ │                    │   │   │   'library': 'langchain-core',                                                           
+│ │                    │   │   │   'platform': 'Linux-6.8.0-51-generic-x86_64-with-glibc2.39',                            
+│ │                    │   │   │   'runtime': 'python',                                                                   
+│ │                    │   │   │   'py_implementation': 'CPython',                                                        
+│ │                    │   │   │   'runtime_version': '3.12.7',                                                           
+│ │                    │   │   │   'langchain_version': '0.3.27',                                                         
+│ │                    │   │   │   'langchain_core_version': '0.3.74',                                                    
+│ │                    │   │   │   'library_version': '0.3.74'                                                            
+│ │                    │   │   }  
+│ │                    │   },     
+│ │                    │   error="TesseractError(-8, 'Image too small to scale!! (1x36 vs min width of 3) Line can"+2827, 
+│ │                    │   serialized=None,                                                                               
+│ │                    │   events=[{'name': 'start', 'time': datetime.datetime(2025, 8, 13, 3, 4, 9, 288512, tzinfo=datetime.timezone.utc)}, {'name': 'error', 'time': datetime.datetime(2025, 8, 13, 3, 4, 55, 111028, tzinfo=datetime.timezone.utc)}],                 │
+│ │                    │   inputs={'input': GlobalState(frames=[], graph=GraphDoc(nodes=[], edges=[], notes=[], meta={'created_at': 1755054249.212268}), pending_queries=[], discrepancy_report=[], confidence=0.0)},                                                    │
+│ │                    │   outputs={},                                                                                    
+│ │                    │   reference_example_id=None,                                                                     
+│ │                    │   parent_run_id=UUID('4da15bff-6921-46e5-a96a-100af55d0679'),                                    
+│ │                    │   tags=['graph:step:1'],                                                                         
+│ │                    │   attachments={},                                                                                
+│ │                    │   parent_run=None,                                                                               
+│ │                    │   parent_dotted_order=None,                                                                      
+│ │                    │   child_runs=[],                                                                                 
+│ │                    │   session_name='default',                                                                        
+│ │                    │   session_id=None,                                                                               
+│ │                    │   ls_client=Client (API URL: https://api.smith.langchain.com),                                   
+│ │                    │   dotted_order='20250813T030409276937Z4da15bff-6921-46e5-a96a-100af55d0679.20250813T030409288512'+37,      │
+│ │                    │   trace_id=UUID('4da15bff-6921-46e5-a96a-100af55d0679'),                                         
+│ │                    │   dangerously_allow_filesystem=False,                                                            
+│ │                    │   replicas=None                                                                                  
+│ │                    )          
+│ │      run_manager = <langchain_core.callbacks.manager.CallbackManagerForChainRun object at 0x78568340bec0>             
+│ │             self = <langgraph._internal._runnable.RunnableSeq object at 0x7856834440e0>                               
+│ │             step = vision(tags=None, recurse=True, explode_args=False, func_accepts={})                               
+│ ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ │
+                                     
+│ /media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/copnetx_scaffold/.venv/lib/python3.12/site-packages/langgraph/_internal/_runnable.py:401 in invoke                         
+                                     
+│   398 │   │   │   else:                    
+│   399 │   │   │   │   run_manager.on_chain_end(ret)                                                                                
+│   400 │   │   else:                        
+│ ❱ 401 │   │   │   ret = self.func(*args, **kwargs)                                                                                 
+│   402 │   │   if self.recurse and isinstance(ret, Runnable):                                                                       
+│   403 │   │   │   return ret.invoke(input, config)                                                                                 
+│   404 │   │   return ret                   
+                                     
+│ ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── locals ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮ │
+│ │    args = (GlobalState(frames=[], graph=GraphDoc(nodes=[], edges=[], notes=[], meta={'created_at': 1755054249.212268}), pending_queries=[], discrepancy_report=[], confidence=0.0),)                                                                                 │
+│ │  config = {                   
+│ │           │   'configurable': {                                                                                       
+│ │           │   │   '__pregel_runtime': Runtime(context=None, store=None, stream_writer=<function Pregel.stream.<locals>.stream_writer at 0x7856834263e0>, previous=None),     │
+│ │           │   │   '__pregel_task_id': 'a8e8a606-ba42-289f-22b2-93b9013486cd',                                         
+│ │           │   │   '__pregel_send': <built-in method extend of collections.deque object at 0x785683440130>,            
+│ │           │   │   '__pregel_read': functools.partial(<function local_read at 0x785686564f40>, PregelScratchpad(step=1, stop=25, call_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x78568340be50>, interrupt_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x78568340be80>,     │ │
+│ │           get_null_resume=<function _scratchpad.<locals>.get_null_resume at 0x7856834267a0>, resume=[], subgraph_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x78568340bf40>), {'frames': <langgraph.channels.last_value.LastValue object at 0x78568343a8c0>, 'graph':                       │ │
+│ │           <langgraph.channels.last_value.LastValue object at 0x78568343a900>, 'pending_queries': <langgraph.channels.last_value.LastValue object at 0x78568343a940>, 'discrepancy_report': <langgraph.channels.last_value.LastValue object at 0x78568343a980>, 'confidence':                                 │ │
+│ │           <langgraph.channels.last_value.LastValue object at 0x78568343a9c0>, '__start__': <langgraph.channels.ephemeral_value.EphemeralValue object at 0x78568343a800>, '__pregel_tasks': <langgraph.channels.topic.Topic object at 0x78568343aa00>, 'branch:to:vision':                                    │ │
+│ │           <langgraph.channels.ephemeral_value.EphemeralValue object at 0x78568341e700>, 'branch:to:structure': <langgraph.channels.ephemeral_value.EphemeralValue object at 0x785683daee80>, 'branch:to:harmonizer': <langgraph.channels.ephemeral_value.EphemeralValue object at 0x78568343aac0>,           │ │
+│ │           'branch:to:reasoner': <langgraph.channels.ephemeral_value.EphemeralValue object at 0x78568343a5c0>}, {}, PregelTaskWrites(path=('__pregel_pull', 'vision'), name='vision', writes=deque([('__error__', TesseractError(-8, 'Image too small to scale!! (1x36 vs min width of 3) Line cannot be      │ │
+│ │           recognized!! Image too small to scale!! (1x36 vs min width of 3) Line cannot be recognized!!'))]), triggers=('branch:to:vision',))),                               │
+│ │           │   │   '__pregel_checkpointer': None,                                                                      
+│ │           │   │   'checkpoint_map': {'': '1f077f22-e689-6b23-8000-5e5b40e0e5b0'},                                     
+│ │           │   │   'checkpoint_id': None,                                                                              
+│ │           │   │   'checkpoint_ns': 'vision:a8e8a606-ba42-289f-22b2-93b9013486cd',                                     
+│ │           │   │   '__pregel_scratchpad': PregelScratchpad(                                                            
+│ │           │   │   │   step=1, 
+│ │           │   │   │   stop=25,
+│ │           │   │   │   call_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x78568340be50>,               
+│ │           │   │   │   interrupt_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x78568340be80>,          
+│ │           │   │   │   get_null_resume=<function _scratchpad.<locals>.get_null_resume at 0x7856834267a0>,              
+│ │           │   │   │   resume=[],                                                                                      
+│ │           │   │   │   subgraph_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x78568340bf40>            
+│ │           │   │   ),          
+│ │           │   │   '__pregel_call': functools.partial(<function _call at 0x785686596160>, <weakref at 0x78568343ed90; to 'PregelExecutableTask' at 0x7856835b1010>, retry_policy=None, futures=<weakref at 0x78568343ed40; to 'FuturesDict' at 0x78568343d860>, schedule_task=<bound method                   │ │
+│ │           SyncPregelLoop.accept_push of <langgraph.pregel._loop.SyncPregelLoop object at 0x785686e9c3b0>>, submit=<weakref at 0x7856834160d0; to 'BackgroundExecutor' at 0x7856864e38c0>)                                                                            │
+│ │           │   },              
+│ │           │   'metadata': {'langgraph_step': 1, 'langgraph_node': 'vision', 'langgraph_triggers': ('branch:to:vision',), 'langgraph_path': ('__pregel_pull', 'vision'), 'langgraph_checkpoint_ns': 'vision:a8e8a606-ba42-289f-22b2-93b9013486cd'},                   │
+│ │           │   'callbacks': <langchain_core.callbacks.manager.CallbackManager object at 0x785683444290>                
+│ │           }                   
+│ │   input = GlobalState(frames=[], graph=GraphDoc(nodes=[], edges=[], notes=[], meta={'created_at': 1755054249.212268}), pending_queries=[], discrepancy_report=[], confidence=0.0)                                                                                    │
+│ │  kwargs = {}                  
+│ │ runtime = Runtime(context=None, store=None, stream_writer=<function Pregel.stream.<locals>.stream_writer at 0x7856834263e0>, previous=None)                                  │
+│ │    self = vision(tags=None, recurse=True, explode_args=False, func_accepts={})                                        
+│ ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ │
+                                     
+│ /media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/copnetx_scaffold/copnetx/pipeline/langgraph_flow.py:39 in vision_step         
+                                     
+│    36 │╭──────────────────────────────────────────────────────────────────────────────────────── locals ────────────────────────────────────────────────────────────────────────────────────────╮                        │
+│    37 │   def vision_step(state: GlobalState) -> GlobalState:                                  │        debug = False   
+│    38 │   │   if not state.frames:                     debug_frames = 50      
+│ ❱  39 │   │   │   state.frames = run_vision_pass(video_path, frames_dir, fps=fps, rois_path=ro │          fps = 2.0     
+│    40 │   │   return state                               frames_dir = '.copnetx/frames' │
+│    41 │                                                   rois_path = '/media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/copnetx_scaffold/copnetx/da'+20                                                                  │
+│    42 │   def structure_step(state: GlobalState) -> GlobalState:                               │        state = GlobalState(frames=[], graph=GraphDoc(nodes=[], edges=[], notes=[], meta={'created_at': 1755054249.212268}), pending_queries=[], discrepancy_report=[], confidence=0.0) │                        │
+│                                                          video_path = '/media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/test_1/vid1.mp4'                                                                                 │
+ ╰─────────────────────────────────────────────                      │
+                                     
+│ /media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/copnetx_scaffold/copnetx/pipeline/vision_pass.py:54 in run_vision_pass        
+                                     
+│   51 │   │   │   if net_img.width < 32 or net_img.height < 16:                                                                     
+│   52 │   │   │   │   nodes, wires = [], [] 
+│   53 │   │   │   else:                     
+│ ❱ 54 │   │   │   │   nodes, wires = detect_nodes_and_wires(net_img)                                                                
+│   55 │   │                         
+│   56 │   │   │   if debug and idx < debug_frames:                                                                                  
+│   57 │   │   │   │   ov = net_img.convert("RGB").copy()                                                                            
+                                     
+│ ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────── locals ────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮                               
+│ │          dbg_dir = PosixPath('.copnetx/debug')                                         
+│ │            debug = False                                                               
+│ │     debug_frames = 50                                                                  
+│ │              fps = 2.0                                                                 
+│ │       frame_path = '.copnetx/frames/frame_000026.png'                                  
+│ │                h = 1080                                                                
+│ │              idx = 25                                                                  
+│ │               im = <PIL.Image.Image image mode=RGB size=1920x1080 at 0x78568340AF90>   
+│ │       is_changed = False                                                               
+│ │            MAX_W = 1920                                                                
+│ │          net_img = <PIL.Image.Image image mode=RGB size=840x600 at 0x78568336DCD0>     
+│ │            nodes = []                                                                  
+│ │                o = {                                                                   
+│ │                    │   'text': 'Mind',                                                 
+│ │                    │   'confidence': 18.4,                                             
+│ │                    │   'raw': {                                                        
+│ │                    │   │   'level': [1, 2, 3, 4, 5],                                   
+│ │                    │   │   'page_num': [1, 1, 1, 1, 1],                                
+│ │                    │   │   'block_num': [0, 1, 1, 1, 1],                               
+│ │                    │   │   'par_num': [0, 0, 1, 1, 1],                                 
+│ │                    │   │   'line_num': [0, 0, 0, 1, 1],                                
+│ │                    │   │   'word_num': [0, 0, 0, 0, 1],                                
+│ │                    │   │   'left': [0, 32, 32, 32, 32],                                
+│ │                    │   │   'top': [0, 360, 360, 360, 360],                             
+│ │                    │   │   'width': [840, 269, 269, 269, 269],                         
+│ │                    │   │   'height': [600, 91, 91, 91, 91],                            
+│ │                    │   │   ... +2                                                      
+│ │                    │   }                                                               
+│ │                    }                                                                   
+│ │              obs = FrameObservation(frame_index=24, t_sec=12.0, cursor_xy=None, ui_regions={'network': (1080, 0, 840, 600), 'params': (1080, 480, 840, 600)}, nodes=[], wires=[], param_changes=[], events=[])                        │                               
+│ │     observations = [                                                                   
+│ │                    │   FrameObservation(                                               
+│ │                    │   │   frame_index=0,                                              
+│ │                    │   │   t_sec=0.0,                                                  
+│ │                    │   │   cursor_xy=None,                                             
+│ │                    │   │   ui_regions={'network': (1080, 0, 840, 600), 'params': (1080, 480, 840, 600)},                            
+│ │                    │   │   nodes=[                                                     
+│ │                    │   │   │   NodeObservation(local_id='a -_129_88', label_text='a -', node_type=None, bbox=(129, 88, 293, 14), confidence=60.0, in_ports=[], out_ports=[]),                                               
+│ │                    │   │   │   NodeObservation(local_id='eee boca Aye fe t 1_163_77', label_text='eee boca Aye fe t 1', node_type=None, bbox=(163, 77, 465, 35), confidence=34.166666666666664, in_ports=[], out_ports=[]),           │                               
+│ │                    │   │   │   NodeObservation(                                        
+│ │                    │   │   │   │   local_id='OopheihaBeyonSaGARacame beer Wj_135_91',  
+│ │                    │   │   │   │   label_text='OopheihaBeyonSaGARacame beer Wj',       
+│ │                    │   │   │   │   node_type=None,                                     
+│ │                    │   │   │   │   bbox=(135, 91, 460, 35),                            
+│ │                    │   │   │   │   confidence=31.0,                                    
+│ │                    │   │   │   │   in_ports=[],                                        
+│ │                    │   │   │   │   out_ports=[]                                        
+│ │                    │   │   │   ),                                                      
+│ │                    │   │   │   NodeObservation(local_id='3 Ps Bicone_140_116', label_text='3 Ps Bicone', node_type=None, bbox=(140, 116, 477, 38), confidence=37.666666666666664, in_ports=[], out_ports=[]),                         │                               
+│ │                    │   │   │   NodeObservation(local_id='bALnetia2otYete Mea oe_143_123', label_text='bALnetia2otYete Mea oe', node_type=None, bbox=(143, 123, 322, 19), confidence=32.0, in_ports=[], out_ports=[]),                 │                               
+│ │                    │   │   │   NodeObservation(local_id='4 eae ry Pa Uys ie_406_175', label_text='4 eae ry Pa Uys ie', node_type=None, bbox=(406, 175, 218, 26), confidence=44.833333333333336, in_ports=[], out_ports=[]),           │                               
+│ │                    │   │   │   NodeObservation(local_id='oie 3 AA 3 re fi8_155_210', label_text='oie 3 AA 3 re fi8', node_type=None, bbox=(155, 210, 391, 20), confidence=31.833333333333332, in_ports=[], out_ports=[]),             │                               
+│ │                    │   │   │   NodeObservation(local_id='aS sea ._204_219', label_text='aS sea .', node_type=None, bbox=(204, 219, 351, 30), confidence=39.333333333333336, in_ports=[], out_ports=[]),                               │                               
+│ │                    │   │   │   NodeObservation(local_id='3 os ay as Real Basra_155_226', label_text='3 os ay as Real Basra', node_type=None, bbox=(155, 226, 488, 27), confidence=30.0, in_ports=[], out_ports=[]),                   │                               
+│ │                    │   │   │   NodeObservation(local_id='1 Tae_156_520', label_text='1 Tae', node_type=None, bbox=(156, 520, 223, 25), confidence=31.5, in_ports=[], out_ports=[]),                                         
+│ │                    │   │   │   ... +1                                                  
+│ │                    │   │   ],                                                          
+│ │                    │   │   wires=[],                                                   
+│ │                    │   │   param_changes=[ParamChange(key='__pane_text__', value='fe . “ES Bs!\ni 2 oe Sit SNe\ntates tL Be Pee RS\nMe Ga Ba ee ey\nWath Aes 4\na eee B'+239, bbox=None, confidence=18.642857142857142)],             │                               
+│ │                    │   │   events=[]                                                   
+│ │                    │   ),                                                              
+│ │                    │   FrameObservation(                                               
+│ │                    │   │   frame_index=1,                                              
+│ │                    │   │   t_sec=0.5,                                                  
+│ │                    │   │   cursor_xy=None,                                             
+│ │                    │   │   ui_regions={'network': (1080, 0, 840, 600), 'params': (1080, 480, 840, 600)},                            
+│ │                    │   │   nodes=[                                                     
+│ │                    │   │   │   NodeObservation(local_id='f la Ua ae iy- Bat_154_189', label_text='f la Ua ae iy- Bat', node_type=None, bbox=(154, 189, 483, 29), confidence=30.0, in_ports=[], out_ports=[]),                         │                               
+│ │                    │   │   │   NodeObservation(local_id='eee_355_245', label_text='eee', node_type=None, bbox=(355, 245, 86, 12), confidence=35.0, in_ports=[], out_ports=[]),                                              
+│ │                    │   │   │   NodeObservation(local_id='ee 4_170_359', label_text='ee 4', node_type=None, bbox=(170, 359, 45, 21), confidence=33.0, in_ports=[], out_ports=[]),                                            
+│ │                    │   │   │   NodeObservation(local_id='Ue AG PONG_439_431', label_text='Ue AG PONG', node_type=None, bbox=(439, 431, 155, 21), confidence=51.666666666666664, in_ports=[], out_ports=[])                            │                               
+│ │                    │   │   ],                                                          
+│ │                    │   │   wires=[],                                                   
+│ │                    │   │   param_changes=[ParamChange(key='__pane_text__', value='iM ieee ees tg S\neae oe\nal ga? Fa ee\nL . = aw I Py |\neT oe\nWN Be pn Ema, eect i '+247, bbox=None, confidence=22.82758620689655)],              │                               
+│ │                    │   │   events=[]                                                   
+│ │                    │   ),                                                              
+│ │                    │   FrameObservation(                                               
+│ │                    │   │   frame_index=2,                                              
+│ │                    │   │   t_sec=1.0,                                                  
+│ │                    │   │   cursor_xy=None,                                             
+│ │                    │   │   ui_regions={'network': (1080, 0, 840, 600), 'params': (1080, 480, 840, 600)},                            
+│ │                    │   │   nodes=[                                                     
+│ │                    │   │   │   NodeObservation(local_id='eg f 7 Fed_129_85', label_text='eg f 7 Fed', node_type=None, bbox=(129, 85, 346, 18), confidence=32.5, in_ports=[], out_ports=[]),                                 
+│ │                    │   │   │   NodeObservation(local_id='Le sikh_257_243', label_text='Le sikh', node_type=None, bbox=(257, 243, 334, 33), confidence=39.5, in_ports=[], out_ports=[]),                                     
+│ │                    │   │   │   NodeObservation(local_id='A j oe_299_253', label_text='A j oe', node_type=None, bbox=(299, 253, 280, 34), confidence=34.333333333333336, in_ports=[], out_ports=[]),                                   │                               
+│ │                    │   │   │   NodeObservation(local_id='ik ae ISG aN. gs ay ig_213_266', label_text='ik ae ISG aN. gs ay ig', node_type=None, bbox=(213, 266, 429, 23), confidence=40.714285714285715, in_ports=[], out_ports=[]),   │                               
+│ │                    │   │   │   NodeObservation(local_id='ha x. ._156_304', label_text='ha x. .', node_type=None, bbox=(156, 304, 328, 34), confidence=40.666666666666664, in_ports=[], out_ports=[]),                                 │                               
+│ │                    │   │   │   NodeObservation(local_id='4iDAS 2 5 wr_321_469', label_text='4iDAS 2 5 wr', node_type=None, bbox=(321, 469, 277, 18), confidence=30.5, in_ports=[], out_ports=[]),                                     │                               
+│ │                    │   │   │   NodeObservation(local_id='ey ay Fa Se_156_561', label_text='ey ay Fa Se', node_type=None, bbox=(156, 561, 490, 24), confidence=30.0, in_ports=[], out_ports=[])                                        │                               
+│ │                    │   │   ],                                                          
+│ │                    │   │   wires=[],                                                   
+│ │                    │   │   param_changes=[ParamChange(key='__pane_text__', value='A OS Ney\nPil aptes, = Ae. eg es\nie fe i A ad\n. Sa J Tt a\nie eo Oye Bd\nLN ae F ms'+289, bbox=None, confidence=20.357664233576642)],             │                               
+│ │                    │   │   events=[]                                                   
+│ │                    │   ),                                                              
+│ │                    │   FrameObservation(                                               
+│ │                    │   │   frame_index=3,                                              
+│ │                    │   │   t_sec=1.5,                                                  
+│ │                    │   │   cursor_xy=None,                                             
+│ │                    │   │   ui_regions={'network': (1080, 0, 840, 600), 'params': (1080, 480, 840, 600)},                            
+│ │                    │   │   nodes=[                                                     
+│ │                    │   │   │   NodeObservation(local_id='ger vie Fie le_129_77', label_text='ger vie Fie le', node_type=None, bbox=(129, 77, 499, 28), confidence=35.0, in_ports=[], out_ports=[]),                                   │                               
+│ │                    │   │   │   NodeObservation(local_id='ys VG._422_119', label_text='ys VG.', node_type=None, bbox=(422, 119, 123, 20), confidence=45.0, in_ports=[], out_ports=[]),                                       
+│ │                    │   │   │   NodeObservation(local_id='Rhee 4_144_158', label_text='Rhee 4', node_type=None, bbox=(144, 158, 312, 17), confidence=48.5, in_ports=[], out_ports=[]),                                       
+│ │                    │   │   │   NodeObservation(local_id='pA ay eT. fi_157_301', label_text='pA ay eT. fi', node_type=None, bbox=(157, 301, 481, 32), confidence=33.25, in_ports=[], out_ports=[]),                                    │                               
+│ │                    │   │   │   NodeObservation(local_id='Mons CEevar OY_318_360', label_text='Mons CEevar OY', node_type=None, bbox=(318, 360, 318, 23), confidence=32.333333333333336, in_ports=[], out_ports=[]),                   │                               
+│ │                    │   │   │   NodeObservation(local_id='ERS_364_355', label_text='ERS', node_type=None, bbox=(364, 355, 129, 18), confidence=30.0, in_ports=[], out_ports=[])                                              
+│ │                    │   │   ],                                                          
+│ │                    │   │   wires=[],                                                   
+│ │                    │   │   param_changes=[ParamChange(key='__pane_text__', value='Wee > ae Oe ae\n| ‘Mates, SS he BES Se Peas SS\nMe oo i A ad\ndo Spe by)\n\nse Say pi'+265, bbox=None, confidence=16.924242424242426)],             │                               
+│ │                    │   │   events=[]                                                   
+│ │                    │   ),                                                              
+│ │                    │   FrameObservation(                                               
+│ │                    │   │   frame_index=4,                                              
+│ │                    │   │   t_sec=2.0,                                                  
+│ │                    │   │   cursor_xy=None,                                             
+│ │                    │   │   ui_regions={'network': (1080, 0, 840, 600), 'params': (1080, 480, 840, 600)},                            
+│ │                    │   │   nodes=[                                                     
+│ │                    │   │   │   NodeObservation(local_id='Ris Ptrc. j e Zs ae_144_162', label_text='Ris Ptrc. j e Zs ae', node_type=None, bbox=(144, 162, 467, 29), confidence=36.0, in_ports=[], out_ports=[]),                       │                               
+│ │                    │   │   │   NodeObservation(local_id='Vege Lax Re 4_155_226', label_text='Vege Lax Re 4', node_type=None, bbox=(155, 226, 406, 23), confidence=42.5, in_ports=[], out_ports=[]),                                   │                               
+│ │                    │   │   │   NodeObservation(local_id='iietUne ae_158_243', label_text='iietUne ae', node_type=None, bbox=(158, 243, 488, 23), confidence=31.5, in_ports=[], out_ports=[]),                               
+│ │                    │   │   │   NodeObservation(local_id='ay Sa_168_385', label_text='ay Sa', node_type=None, bbox=(168, 385, 465, 20), confidence=31.5, in_ports=[], out_ports=[]),                                         
+│ │                    │   │   │   NodeObservation(local_id='if fe RIN US Weey_224_484', label_text='if fe RIN US Weey', node_type=None, bbox=(224, 484, 294, 25), confidence=41.8, in_ports=[], out_ports=[]),                           │                               
+│ │                    │   │   │   NodeObservation(local_id='es oe Sir_156_521', label_text='es oe Sir', node_type=None, bbox=(156, 521, 271, 28), confidence=32.0, in_ports=[], out_ports=[]),                                 
+│ │                    │   │   │   NodeObservation(local_id='a mis See_219_535', label_text='a mis See', node_type=None, bbox=(219, 535, 116, 15), confidence=31.333333333333332, in_ports=[], out_ports=[])                              │                               
+│ │                    │   │   ],                                                          
+│ │                    │   │   wires=[],                                                   
+│ │                    │   │   param_changes=[ParamChange(key='__pane_text__', value='Ae = AG ge SS\nae ee\n: 2 ee Py |\neT Oe AE\nNe Ee AA # i\nWe eee 1\n(ie Uae e oy NA o'+163, bbox=None, confidence=21.556701030927837)],            │                               
+│ │                    │   │   events=[]                                                   
+│ │                    │   ),                                                              
+│ │                    │   FrameObservation(                                               
+│ │                    │   │   frame_index=5,                                              
+│ │                    │   │   t_sec=2.5,                                                  
+│ │                    │   │   cursor_xy=None,                                             
+│ │                    │   │   ui_regions={'network': (1080, 0, 840, 600), 'params': (1080, 480, 840, 600)},                            
+│ │                    │   │   nodes=[                                                     
+│ │                    │   │   │   NodeObservation(local_id='Sats_371_230', label_text='Sats', node_type=None, bbox=(371, 230, 49, 15), confidence=31.0, in_ports=[], out_ports=[]),                                            
+│ │                    │   │   │   NodeObservation(local_id='A ei Ysa_165_407', label_text='A ei Ysa', node_type=None, bbox=(165, 407, 470, 30), confidence=39.333333333333336, in_ports=[], out_ports=[]),                               │                               
+│ │                    │   │   │   NodeObservation(local_id='weewoPos eg aS fae SESS_197_553', label_text='weewoPos eg aS fae SESS', node_type=None, bbox=(197, 553, 453, 16), confidence=31.6, in_ports=[], out_ports=[]),               │                               
+│ │                    │   │   │   NodeObservation(local_id='. RNS ih - VBS_324_546', label_text='. RNS ih - VBS', node_type=None, bbox=(324, 546, 319, 24), confidence=31.4, in_ports=[], out_ports=[])                                  │                               
+│ │                    │   │   ],                                                          
+│ │                    │   │   wires=[],                                                   
+│ │                    │   │   param_changes=[ParamChange(key='__pane_text__', value='VV) See eee ee\nae oe\n: woe ee Py |\neT oe AE\nhe Eee ASA # i\nWe eee 1\n(ee Uae e ci'+171, bbox=None, confidence=20.84375)],                      │                               
+│ │                    │   │   events=[]                                                   
+│ │                    │   ),                                                              
+│ │                    │   FrameObservation(                                               
+│ │                    │   │   frame_index=6,                                              
+│ │                    │   │   t_sec=3.0,                                                  
+│ │                    │   │   cursor_xy=None,                                             
+│ │                    │   │   ui_regions={'network': (1080, 0, 840, 600), 'params': (1080, 480, 840, 600)},                            
+│ │                    │   │   nodes=[                                                     
+│ │                    │   │   │   NodeObservation(local_id='i ft_195_364', label_text='i ft', node_type=None, bbox=(195, 364, 314, 15), confidence=42.5, in_ports=[], out_ports=[]),                                           
+│ │                    │   │   │   NodeObservation(local_id='ae ts. ee Sa_169_385', label_text='ae ts. ee Sa', node_type=None, bbox=(169, 385, 464, 32), confidence=48.25, in_ports=[], out_ports=[]),                                    │                               
+│ │                    │   │   │   NodeObservation(local_id='2 a_269_434', label_text='2 a', node_type=None, bbox=(269, 434, 353, 14), confidence=57.5, in_ports=[], out_ports=[]),                                             
+│ │                    │   │   │   NodeObservation(local_id='yA rs aS ig Seed_167_455', label_text='yA rs aS ig Seed', node_type=None, bbox=(167, 455, 472, 25), confidence=30.2, in_ports=[], out_ports=[]),                             │                               
+│ │                    │   │   │   NodeObservation(local_id='Hey_217_560', label_text='Hey', node_type=None, bbox=(217, 560, 35, 24), confidence=34.0, in_ports=[], out_ports=[])                                               
+│ │                    │   │   ],                                                          
+│ │                    │   │   wires=[],                                                   
+│ │                    │   │   param_changes=[ParamChange(key='__pane_text__', value='A WS a on Ht a\n: as fe “SSS Soya THES\nWS i= be fan Ce ee Vi I :*\nea Be eee | OE\n'+218, bbox=None, confidence=20.8125)],                         │                               
+│ │                    │   │   events=[]                                                   
+│ │                    │   ),                                                              
+│ │                    │   FrameObservation(                                               
+│ │                    │   │   frame_index=7,                                              
+│ │                    │   │   t_sec=3.5,                                                  
+│ │                    │   │   cursor_xy=None,                                             
+│ │                    │   │   ui_regions={'network': (1080, 0, 840, 600), 'params': (1080, 480, 840, 600)},                            
+│ │                    │   │   nodes=[                                                     
+│ │                    │   │   │   NodeObservation(local_id='ioe ies ae_204_219', label_text='ioe ies ae', node_type=None, bbox=(204, 219, 420, 37), confidence=40.333333333333336, in_ports=[], out_ports=[]),                           │                               
+│ │                    │   │   │   NodeObservation(local_id='ay fs Pat ie Seige_169_385', label_text='ay fs Pat ie Seige', node_type=None, bbox=(169, 385, 370, 32), confidence=31.8, in_ports=[], out_ports=[]),                         │                               
+│ │                    │   │   │   NodeObservation(local_id='te ro_246_538', label_text='te ro', node_type=None, bbox=(246, 538, 267, 19), confidence=38.0, in_ports=[], out_ports=[])                                          
+│ │                    │   │   ],                                                          
+│ │                    │   │   wires=[],                                                   
+│ │                    │   │   param_changes=[ParamChange(key='__pane_text__', value='PV tes: oo So hus eg\nWA. ONES a\nbea es SS mee ee Pate\nAi pass Bact \\ ar aS cS\nUe'+281, bbox=None, confidence=19.8671875)],                     │                               
+│ │                    │   │   events=[]                                                   
+│ │                    │   ),                                                              
+│ │                    │   FrameObservation(                                               
+│ │                    │   │   frame_index=8,                                              
+│ │                    │   │   t_sec=4.0,                                                  
+│ │                    │   │   cursor_xy=None,                                             
+│ │                    │   │   ui_regions={'network': (1080, 0, 840, 600), 'params': (1080, 480, 840, 600)},                            
+│ │                    │   │   nodes=[                                                     
+│ │                    │   │   │   NodeObservation(local_id='ioe ies ae_204_219', label_text='ioe ies ae', node_type=None, bbox=(204, 219, 420, 37), confidence=40.333333333333336, in_ports=[], out_ports=[]),                           │                               
+│ │                    │   │   │   NodeObservation(local_id='te ro_246_538', label_text='te ro', node_type=None, bbox=(246, 538, 267, 19), confidence=38.0, in_ports=[], out_ports=[])                                          
+│ │                    │   │   ],                                                          
+│ │                    │   │   wires=[],                                                   
+│ │                    │   │   param_changes=[ParamChange(key='__pane_text__', value='(Of ae DN esa aN Ne at\n\neee mee re\n\nNgee tne 2-0 Bas “TOSS\n\nie | : 1 al\n\n‘ See ~'+150, bbox=None, confidence=16.427083333333332)],          │                               
+│ │                    │   │   events=[]                                                   
+│ │                    │   ),                                                              
+│ │                    │   FrameObservation(                                               
+│ │                    │   │   frame_index=9,                                              
+│ │                    │   │   t_sec=4.5,                                                  
+│ │                    │   │   cursor_xy=None,                                             
+│ │                    │   │   ui_regions={'network': (1080, 0, 840, 600), 'params': (1080, 480, 840, 600)},                            
+│ │                    │   │   nodes=[                                                     
+│ │                    │   │   │   NodeObservation(local_id='ioe ies ae_204_219', label_text='ioe ies ae', node_type=None, bbox=(204, 219, 420, 37), confidence=40.333333333333336, in_ports=[], out_ports=[]),                           │                               
+│ │                    │   │   │   NodeObservation(local_id='te ro_246_538', label_text='te ro', node_type=None, bbox=(246, 538, 267, 19), confidence=38.0, in_ports=[], out_ports=[])                                          
+│ │                    │   │   ],                                                          
+│ │                    │   │   wires=[],                                                   
+│ │                    │   │   param_changes=[ParamChange(key='__pane_text__', value='(eae SN Bass\nes ys ) Te in %\n| 4 OS Gon beg y a\nCG ee eee ora # Pa\n‘ ‘a Vea RAIN'+254, bbox=None, confidence=18.79310344827586)],               │                               
+│ │                    │   │   events=[]                                                   
+│ │                    │   ),                                                              
+│ │                    │   ... +15                                                         
+│ │                    ]                                                                   
+│ │   out_frames_dir = '.copnetx/frames'                                                   
+│ │         pchanges = []                                                                  
+│ │ prev_params_hash = '81111d67b4040df951825ff8363f77f31eccb7eec11b8aed456b648400fa8adf'  
+│ │          prm_img = <PIL.Image.Image image mode=RGB size=840x600 at 0x78568336C0B0>     
+│ │             rois = {'network': (1080, 0, 840, 600), 'params': (1080, 480, 840, 600)}   
+│ │        rois_path = '/media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/copnetx_scaffold/copnetx/da'+20                            
+│ │              txt = 'Mind'                                                              
+│ │       video_path = '/media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/test_1/vid1.mp4'                                           
+│ │            wires = []                                                                  
+│ ╰────────────────────────────────────────────────────────────────────────────────────────────                             
+                                     
+│ /media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/copnetx_scaffold/copnetx/tools/node_tracker.py:24 in detect_nodes_and_wires   
+                                     
+│   21 │   img = _prep(network_img)                                                             ╭────────────────────────────────────────────── locals ───────────────────────────────────────────────╮                                                                   
+│   22 │                                                       cfg1 = '--oem 3 --psm 7 -c preserve_interword_spaces=1 -c tessedit_char_whitelist=ABCDEF'+60 │                                                                   
+│   23 │   cfg1 = "--oem 3 --psm 7 -c preserve_interword_spaces=1 -c tessedit_char_whitelist=AB │         img = <PIL.Image.Image image mode=L size=1680x1200 at 0x78568336EC00>                       │                                                                   
+│ ❱ 24 │   data = pytesseract.image_to_data(img, lang="eng", config=cfg1, output_type=pytessera │ network_img = <PIL.Image.Image image mode=RGB size=840x600 at 0x78568336DCD0>                       │                                                                   
+│   25 │╰─────────────────────────────────────────────────────────────────────────────────────────────────────╯                                                                   
+│   26 │   # Fallback if first pass is barren
+│   27 │   if not any((t or "").strip() for t in data.get("text", [])):                                                              
+                                     
+│ /media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/copnetx_scaffold/.venv/lib/python3.12/site-packages/pytesseract/pytesseract.py:596 in image_to_data                        
+                                     
+│   593 │   config = f'-c tessedit_create_tsv=1 {config.strip()}'                                ╭─────────────────────────────────────────────────────────────────────────────────────────── locals ───────────────────────────────────────────────────────────────────────────────────────────╮                  │
+│   594 │   args = [image, 'tsv', lang, config, nice, timeout]                                   │          args = [<PIL.Image.Image image mode=L size=1680x1200 at 0x78568336EC00>, 'tsv', 'eng', '-c tessedit_create_tsv=1 --oem 3 --psm 7 -c preserve_interword_spaces=1 -c tesse'+85, 0, 0] │                  │
+│   595 │                                                       config = '-c tessedit_create_tsv=1 --oem 3 --psm 7 -c preserve_interword_spaces=1 -c tesse'+85                                                                 │
+│ ❱ 596 │   return {                                             image = <PIL.Image.Image image mode=L size=1680x1200 at 0x78568336EC00>                                                                                       │
+│   597 │   │   Output.BYTES: lambda: run_and_get_output(*(args + [True])),                      │          lang = 'eng'  
+│   598 │   │   Output.DATAFRAME: lambda: get_pandas_output(                                     │          nice = 0      
+│   599 │   │   │   args + [True],                         output_type = 'dict' 
+│                                                        pandas_config = None   
+│                                                              timeout = 0      
+ ╰───────────────────────────────────────────────────                │
+                                     
+│ /media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/copnetx_scaffold/.venv/lib/python3.12/site-packages/pytesseract/pytesseract.py:602 in <lambda>                             
+                                     
+│   599 │   │   │   args + [True],                                                               ╭────────────────────────────────────────────────────────────────────────────────────── locals ───────────────────────────────────────────────────────────────────────────────────────╮                           │
+│   600 │   │   │   pandas_config,                       args = [<PIL.Image.Image image mode=L size=1680x1200 at 0x78568336EC00>, 'tsv', 'eng', '-c tessedit_create_tsv=1 --oem 3 --psm 7 -c preserve_interword_spaces=1 -c tesse'+85, 0, 0] │                           │
+│   601 │   │   ),                                                                               ╰──────────────────────────────────────────                         │
+│ ❱ 602 │   │   Output.DICT: lambda: file_to_dict(run_and_get_output(*args), '\t', -1),                                              
+│   603 │   │   Output.STRING: lambda: run_and_get_output(*args),                                                                    
+│   604 │   }[output_type]()                 
+│   605                                      
+                                     
+│ /media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/copnetx_scaffold/.venv/lib/python3.12/site-packages/pytesseract/pytesseract.py:352 in run_and_get_output                   
+                                     
+│   349 │   │   │   'timeout': timeout,      
+│   350 │   │   }                            
+│   351 │                            
+│ ❱ 352 │   │   run_tesseract(**kwargs)      
+│   353 │   │   return _read_output(         
+│   354 │   │   │   f"{kwargs['output_filename_base']}{extsep}{extension}",                                                          
+│   355 │   │   │   return_bytes,            
+                                     
+│ ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── locals ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮                               │
+│ │         config = '-c tessedit_create_tsv=1 --oem 3 --psm 7 -c preserve_interword_spaces=1 -c tesse'+85                
+│ │      extension = 'tsv'        
+│ │          image = <PIL.Image.Image image mode=L size=1680x1200 at 0x78568336EC00>                                      
+│ │ input_filename = '/tmp/tess_s6nuo4jn_input.PNG'                                                                       
+│ │         kwargs = {'input_filename': '/tmp/tess_s6nuo4jn_input.PNG', 'output_filename_base': '/tmp/tess_s6nuo4jn', 'extension': 'tsv', 'lang': 'eng', 'config': '-c tessedit_create_tsv=1 --oem 3 --psm 7 -c preserve_interword_spaces=1 -c tesse'+85, 'nice': 0, 'timeout': 0} │                               │
+│ │           lang = 'eng'        
+│ │           nice = 0            
+│ │   return_bytes = False        
+│ │      temp_name = '/tmp/tess_s6nuo4jn'                                                                                 
+│ │        timeout = 0            
+│ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────                             │
+                                     
+│ /media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/copnetx_scaffold/.venv/lib/python3.12/site-packages/pytesseract/pytesseract.py:284 in run_tesseract                        
+                                     
+│   281 │locals ────────────────────────────────────────────────────────────────────────────────╮
+│   282 │   with timeout_manager(proc, timeout) as error_string:                                 │           _extension = 'tsv'         
+│   283 │   │   if proc.returncode:                                  cmd_args = ['tesseract', '/tmp/tess_s6nuo4jn_input.PNG', '/tmp/tess_s6nuo4jn', '-l', 'eng', '-c', 'tessedit_create_tsv=1', '--oem', '3', '--psm', ... +5] │
+│ ❱ 284 │   │   │   raise TesseractError(proc.returncode, get_errors(error_string))              │               config = '-c tessedit_create_tsv=1 --oem 3 --psm 7 -c preserve_interword_spaces=1 -c tesse'+85                 
+│   285                                                          error_string = b'Image too small to scale!! (1x36 vs min width of 3)\nLine cannot be recognized!!\n'+80              
+│   286                                                             extension = 'tsv'         
+│   287 def _read_output(filename: str, return_bytes: bool = False):                             │       input_filename = '/tmp/tess_s6nuo4jn_input.PNG'                                                                        
+│                                                                        lang = 'eng'         
+│                                                                        nice = 0             
+│                                                                 not_windows = True          
+│                                                        output_filename_base = '/tmp/tess_s6nuo4jn'                                                                                  
+│                                                                        proc = <Popen: returncode: -8 args: ['tesseract', '/tmp/tess_s6nuo4jn_input.PNG', '...>                      
+│                                                                     timeout = 0             
+ ╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+TesseractError: (-8, 'Image too small to scale!! (1x36 vs min width of 3) Line cannot be recognized!! Image too small to scale!! (1x36 vs min width of 3) Line cannot be recognized!!')
+[NOTE] During task with name 'vision' and id 'a8e8a606-ba42-289f-22b2-93b9013486cd'

@@ -1,0 +1,28 @@
+COPNETX_OCR_UPSCALE=2.0 copnetx run \
+  --video /media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/test_1/vid1.mp4 \
+  --nodes /media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/copnetx_scaffold/copnetx/data/cop_nodes_agentic_harmonized_tags.json \
+  --srt /media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/test_1/srt1.srt \
+  --rois /media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/copnetx_scaffold/copnetx/data/rois.example.json \
+  --debug --debug-frames 60
+
+export COPNETX_OCR_UPSCALE=2.0 \
+export COPNETX_OCR_CONF_MIN=28 \
+export COPNETX_MATCH_THRESH=0.40 \
+export COPNETX_IOU_THRESH=0.10 \
+export COPNETX_MAX_MISS=20 \
+copnetx run --video /media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/test_1/vid1.mp4 --nodes /media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/copnetx_scaffold/copnetx/data/cop_nodes_agentic_harmonized_tags.json --srt /media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/test_1/srt1.srt --rois /media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/copnetx_scaffold/copnetx/data/rois.example.json
+
+  
+
+export COPNETX_OCR_UPSCALE=1.9 \
+export COPNETX_OCR_CONF_MIN=28 \
+export COPNETX_MATCH_THRESH=0.40 \
+export COPNETX_IOU_THRESH=0.10 \
+export COPNETX_MAX_MISS=20 
+copnetx run \
+  --video /media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/test_1/vid1.mp4 \
+  --nodes /media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/copnetx_scaffold/copnetx/data/cop_nodes_agentic_harmonized_tags.json \
+  --config /media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/copnetx_scaffold/config.yaml \
+  --srt /media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/test_1/srt1.srt \
+  --rois /media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/copnetx_scaffold/copnetx/data/rois.example.json \
+  --debug --debug-frames 150  

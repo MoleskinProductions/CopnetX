@@ -1,0 +1,3 @@
+# Apply this change manually if needed: in copnetx/cli.py add:
+#   from .debug.cli_debug import dbg as dbg_app
+#   app.add_typer(dbg_app, name="dbg")

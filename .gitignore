@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.copnetx/
+dist/
+build/
+*.egg-info/
+copnetx/data/vid.mp4

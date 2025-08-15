@@ -1,0 +1,2164 @@
+1
+00:00:00,950 --> 00:00:04,529
+[Music]
+
+2
+00:00:05,359 --> 00:00:09,519
+so in the previous part we looked at how
+
+3
+00:00:07,120 --> 00:00:11,120
+we can create intricate Mosaic patterns
+
+4
+00:00:09,519 --> 00:00:13,839
+where we isolate certain features of a
+
+5
+00:00:11,120 --> 00:00:15,320
+tile adjusting them individually in this
+
+6
+00:00:13,839 --> 00:00:17,160
+part we're not going to be looking so
+
+7
+00:00:15,320 --> 00:00:19,400
+much at how we can work with individual
+
+8
+00:00:17,160 --> 00:00:21,119
+tiles but rather how we can integrate
+
+9
+00:00:19,400 --> 00:00:24,000
+multiple different systems together such
+
+10
+00:00:21,119 --> 00:00:27,119
+as geometry rasterization tiling UV
+
+11
+00:00:24,000 --> 00:00:28,640
+warping all into a single texture so
+
+12
+00:00:27,119 --> 00:00:30,679
+that we can end up with extremely
+
+13
+00:00:28,640 --> 00:00:32,960
+complex textures to do this we're going
+
+14
+00:00:30,679 --> 00:00:36,960
+to begin with a sof Network that we can
+
+15
+00:00:32,960 --> 00:00:39,640
+just call complex patterns inside of
+
+16
+00:00:36,960 --> 00:00:42,280
+here we can go ahead and drop a copet
+
+17
+00:00:39,640 --> 00:00:44,960
+and we can call this complex pattern
+
+18
+00:00:42,280 --> 00:00:46,440
+texture okay inside of here let's go
+
+19
+00:00:44,960 --> 00:00:48,559
+ahead and cover something that we
+
+20
+00:00:46,440 --> 00:00:51,360
+covered in the first video and that is
+
+21
+00:00:48,559 --> 00:00:54,520
+the use of UVS so if we go ahead and
+
+22
+00:00:51,360 --> 00:00:56,719
+drop a tile pattern this creates this
+
+23
+00:00:54,520 --> 00:00:58,399
+uniform grid for us however we can
+
+24
+00:00:56,719 --> 00:01:01,079
+actually use this as an image and warp
+
+25
+00:00:58,399 --> 00:01:05,000
+it in UV space so if if we were to use a
+
+26
+00:01:01,079 --> 00:01:07,439
+UV map and then take a UV sample and
+
+27
+00:01:05,000 --> 00:01:09,600
+plug our tiles into the texture and our
+
+28
+00:01:07,439 --> 00:01:11,360
+UV map into the UVS you'll see that
+
+29
+00:01:09,600 --> 00:01:13,840
+nothing changes when we set our display
+
+30
+00:01:11,360 --> 00:01:16,880
+flag on the sample that's because this
+
+31
+00:01:13,840 --> 00:01:19,080
+is your default UV space this is where 0
+
+32
+00:01:16,880 --> 00:01:21,119
+0 is in the bottom left and 1 one is in
+
+33
+00:01:19,080 --> 00:01:23,280
+the top right and by default the tile
+
+34
+00:01:21,119 --> 00:01:25,119
+pattern follows that so this does of
+
+35
+00:01:23,280 --> 00:01:27,280
+course allow us to do things like
+
+36
+00:01:25,119 --> 00:01:29,400
+distortions and things on the UV map so
+
+37
+00:01:27,280 --> 00:01:30,680
+let's just use a distort and you can see
+
+38
+00:01:29,400 --> 00:01:32,640
+that by default default the distort
+
+39
+00:01:30,680 --> 00:01:34,439
+actually just pans a texture so if we
+
+40
+00:01:32,640 --> 00:01:36,360
+increase the scale you'll see it just
+
+41
+00:01:34,439 --> 00:01:37,960
+pans left or right but if we were to use
+
+42
+00:01:36,360 --> 00:01:40,079
+something like a noise so a fractal
+
+43
+00:01:37,960 --> 00:01:42,040
+noise with its signature set to UV
+
+44
+00:01:40,079 --> 00:01:43,840
+plugging that into Direction you'll see
+
+45
+00:01:42,040 --> 00:01:46,000
+that as we increase the scale it
+
+46
+00:01:43,840 --> 00:01:47,640
+distorts that grid so that's already
+
+47
+00:01:46,000 --> 00:01:49,520
+something that could be quite useful for
+
+48
+00:01:47,640 --> 00:01:51,600
+you you could make all sorts of
+
+49
+00:01:49,520 --> 00:01:53,079
+distortions occur through a particular
+
+50
+00:01:51,600 --> 00:01:54,759
+tiling pattern and this works for all
+
+51
+00:01:53,079 --> 00:01:56,479
+tile patterns because we're not actually
+
+52
+00:01:54,759 --> 00:01:58,880
+affecting the tile we're affecting the
+
+53
+00:01:56,479 --> 00:02:01,000
+UV space so we're distorting UV space
+
+54
+00:01:58,880 --> 00:02:03,200
+and then sampling the sorted space so
+
+55
+00:02:01,000 --> 00:02:05,240
+what are some other ways to generate UVS
+
+56
+00:02:03,200 --> 00:02:07,680
+well one of them is to use ramps and
+
+57
+00:02:05,240 --> 00:02:10,759
+actually create our own UV space so if
+
+58
+00:02:07,680 --> 00:02:12,440
+we use a ramp mono right here you'll be
+
+59
+00:02:10,759 --> 00:02:14,680
+able to see that it runs from zero on
+
+60
+00:02:12,440 --> 00:02:16,680
+the left to one on the right and if we
+
+61
+00:02:14,680 --> 00:02:18,200
+were to set it to Vertical then it runs
+
+62
+00:02:16,680 --> 00:02:20,560
+from zero at the bottom to one at the
+
+63
+00:02:18,200 --> 00:02:22,959
+top which is much like having X and Y
+
+64
+00:02:20,560 --> 00:02:24,840
+coordinates so if we duplicate this and
+
+65
+00:02:22,959 --> 00:02:26,599
+we have the one ramp running
+
+66
+00:02:24,840 --> 00:02:29,120
+horizontally and the other ramp running
+
+67
+00:02:26,599 --> 00:02:31,160
+vertically this can be our x coordinate
+
+68
+00:02:29,120 --> 00:02:33,680
+this can be our y coordinate and then we
+
+69
+00:02:31,160 --> 00:02:36,560
+can use a channel join so if we use a
+
+70
+00:02:33,680 --> 00:02:38,440
+channel join we can put the horizontal
+
+71
+00:02:36,560 --> 00:02:40,519
+ramp into the first input and the
+
+72
+00:02:38,440 --> 00:02:42,480
+vertical ramp into second input that
+
+73
+00:02:40,519 --> 00:02:44,879
+gives us this now this may not look
+
+74
+00:02:42,480 --> 00:02:46,000
+exactly like our original UVS but it is
+
+75
+00:02:44,879 --> 00:02:48,080
+actually the same thing it's just
+
+76
+00:02:46,000 --> 00:02:49,920
+different colors being shown but really
+
+77
+00:02:48,080 --> 00:02:52,040
+if we were to put this into blue that's
+
+78
+00:02:49,920 --> 00:02:53,680
+the same thing the only difference is
+
+79
+00:02:52,040 --> 00:02:55,720
+that when we use things like a UV map it
+
+80
+00:02:53,680 --> 00:02:57,599
+just uses red and blue as opposed to red
+
+81
+00:02:55,720 --> 00:02:59,959
+and green so we can put this back into
+
+82
+00:02:57,599 --> 00:03:01,599
+red green and it's the exact same thing
+
+83
+00:02:59,959 --> 00:03:04,120
+now over here on the channel join we'll
+
+84
+00:03:01,599 --> 00:03:06,680
+also change this to a UV so that the
+
+85
+00:03:04,120 --> 00:03:08,400
+output is no longer rgba but if we plug
+
+86
+00:03:06,680 --> 00:03:10,400
+this into this UV sample you'll see that
+
+87
+00:03:08,400 --> 00:03:11,959
+it looks different the scaling is
+
+88
+00:03:10,400 --> 00:03:14,040
+different over here and the reason for
+
+89
+00:03:11,959 --> 00:03:16,519
+that is because UVS in cernus actually
+
+90
+00:03:14,040 --> 00:03:18,280
+go from minus one to 1 and there's a
+
+91
+00:03:16,519 --> 00:03:20,599
+bunch of easy ways to fix this you can
+
+92
+00:03:18,280 --> 00:03:22,560
+remap these ranges if you want so
+
+93
+00:03:20,599 --> 00:03:25,159
+remapping over here so that each one of
+
+94
+00:03:22,560 --> 00:03:27,159
+these go from instead of 0 to one from
+
+95
+00:03:25,159 --> 00:03:28,760
+minus one to one so I'll put the same
+
+96
+00:03:27,159 --> 00:03:31,360
+one over
+
+97
+00:03:28,760 --> 00:03:33,480
+here like that you'll see that these are
+
+98
+00:03:31,360 --> 00:03:35,439
+now the same and these are now our UV
+
+99
+00:03:33,480 --> 00:03:37,360
+coordinates so they look a bit different
+
+100
+00:03:35,439 --> 00:03:39,799
+but it's the same thing alternatively
+
+101
+00:03:37,360 --> 00:03:42,360
+you can also transform these UVS using a
+
+102
+00:03:39,799 --> 00:03:44,560
+UV transform so after the channel join
+
+103
+00:03:42,360 --> 00:03:47,120
+all you would have to do over here is
+
+104
+00:03:44,560 --> 00:03:49,400
+increase the uniform scale to two and if
+
+105
+00:03:47,120 --> 00:03:51,959
+we take a look at that now it is the
+
+106
+00:03:49,400 --> 00:03:54,120
+same cool so that's how we go about
+
+107
+00:03:51,959 --> 00:03:55,959
+actually generating our own UVS now if
+
+108
+00:03:54,120 --> 00:03:57,680
+we were to warp these spaces we can do
+
+109
+00:03:55,959 --> 00:03:59,400
+them individually but another
+
+110
+00:03:57,680 --> 00:04:02,200
+interesting thing that we could do is if
+
+111
+00:03:59,400 --> 00:04:04,560
+we were to change this ramp to radial so
+
+112
+00:04:02,200 --> 00:04:06,360
+one radial Channel and one vertical
+
+113
+00:04:04,560 --> 00:04:08,840
+Channel and let's see what that gives us
+
+114
+00:04:06,360 --> 00:04:10,720
+it gives us this now this isn't exactly
+
+115
+00:04:08,840 --> 00:04:12,840
+what we want out of this because we want
+
+116
+00:04:10,720 --> 00:04:15,159
+to generate a radial pattern so to do
+
+117
+00:04:12,840 --> 00:04:17,400
+that we go down here to our second ramp
+
+118
+00:04:15,159 --> 00:04:19,320
+and we can set it to concentric when we
+
+119
+00:04:17,400 --> 00:04:21,479
+do that we'll actually end up with a
+
+120
+00:04:19,320 --> 00:04:23,919
+radial tile pattern because we're using
+
+121
+00:04:21,479 --> 00:04:25,919
+this for x and this for y and when we
+
+122
+00:04:23,919 --> 00:04:27,759
+join it together that's our UV we're
+
+123
+00:04:25,919 --> 00:04:30,360
+still scaling it up by two and then when
+
+124
+00:04:27,759 --> 00:04:32,120
+we sample we end up with this now the
+
+125
+00:04:30,360 --> 00:04:34,000
+second ramp at the bottom is where most
+
+126
+00:04:32,120 --> 00:04:36,880
+of our changes are going to occur for
+
+127
+00:04:34,000 --> 00:04:38,639
+example if we reduce the upper end and
+
+128
+00:04:36,880 --> 00:04:41,080
+increase the lower end we end up with
+
+129
+00:04:38,639 --> 00:04:42,840
+something like this which in my opinion
+
+130
+00:04:41,080 --> 00:04:45,280
+is much nicer for the look that we want
+
+131
+00:04:42,840 --> 00:04:47,639
+to go for so I'm going to increase that
+
+132
+00:04:45,280 --> 00:04:49,400
+a little bit further just do something
+
+133
+00:04:47,639 --> 00:04:51,440
+like that now one thing that you will
+
+134
+00:04:49,400 --> 00:04:53,360
+notice is that by default we have a
+
+135
+00:04:51,440 --> 00:04:55,400
+uniform grid but when it gets distorted
+
+136
+00:04:53,360 --> 00:04:57,120
+like this we actually don't have that
+
+137
+00:04:55,400 --> 00:04:59,360
+same uniformity you'll see that we have
+
+138
+00:04:57,120 --> 00:05:01,759
+a lot more of these concentric shapes
+
+139
+00:04:59,360 --> 00:05:04,080
+than we do radial so to change that we
+
+140
+00:05:01,759 --> 00:05:06,039
+can use a multiply constant plugging
+
+141
+00:05:04,080 --> 00:05:07,320
+that into our radial ramp and then
+
+142
+00:05:06,039 --> 00:05:09,120
+increasing the brightness on it so
+
+143
+00:05:07,320 --> 00:05:11,199
+basically increasing the multiplier
+
+144
+00:05:09,120 --> 00:05:14,080
+until it's back to more or less a
+
+145
+00:05:11,199 --> 00:05:15,720
+uniform grid so something like that now
+
+146
+00:05:14,080 --> 00:05:18,199
+because we have this set up it's really
+
+147
+00:05:15,720 --> 00:05:19,960
+easy with our tile pattern to now make
+
+148
+00:05:18,199 --> 00:05:21,960
+adjustments over here you'll see that it
+
+149
+00:05:19,960 --> 00:05:23,440
+does sometimes Flash in and out and
+
+150
+00:05:21,960 --> 00:05:25,960
+that's not a problem what we can do is
+
+151
+00:05:23,440 --> 00:05:27,639
+create a mask to ensure that we never
+
+152
+00:05:25,960 --> 00:05:29,440
+end up with those odd situations you'll
+
+153
+00:05:27,639 --> 00:05:31,919
+see that it's on every odd number that
+
+154
+00:05:29,440 --> 00:05:34,000
+it occurs and every even number works
+
+155
+00:05:31,919 --> 00:05:35,120
+but again that's not really an issue the
+
+156
+00:05:34,000 --> 00:05:37,400
+only other thing that I'd like to
+
+157
+00:05:35,120 --> 00:05:39,280
+mention over here is that the centers of
+
+158
+00:05:37,400 --> 00:05:40,960
+these two should match if we change the
+
+159
+00:05:39,280 --> 00:05:43,319
+center of the second ramp so just moving
+
+160
+00:05:40,960 --> 00:05:45,520
+this to the side you'll see that all of
+
+161
+00:05:43,319 --> 00:05:47,319
+those lines still stem from the center
+
+162
+00:05:45,520 --> 00:05:49,440
+of our radial ramp that's why we want
+
+163
+00:05:47,319 --> 00:05:51,199
+these two to always match to do that
+
+164
+00:05:49,440 --> 00:05:53,479
+it's really as simple as just copying
+
+165
+00:05:51,199 --> 00:05:55,280
+the parameter from your concentric ramp
+
+166
+00:05:53,479 --> 00:05:58,520
+and pasting it into your radial
+
+167
+00:05:55,280 --> 00:06:01,160
+ramp and now if we ever move this around
+
+168
+00:05:58,520 --> 00:06:02,880
+it moves as we would expect to perfect
+
+169
+00:06:01,160 --> 00:06:04,639
+so let's give this a bit more of an
+
+170
+00:06:02,880 --> 00:06:06,160
+interesting tile pattern to work with we
+
+171
+00:06:04,639 --> 00:06:07,880
+can change this to something like
+
+172
+00:06:06,160 --> 00:06:10,280
+Herring bone and then reduce the
+
+173
+00:06:07,880 --> 00:06:11,759
+divisions something like that now to get
+
+174
+00:06:10,280 --> 00:06:14,039
+rid of all of these lines towards the
+
+175
+00:06:11,759 --> 00:06:16,120
+outside we're going to make a few masks
+
+176
+00:06:14,039 --> 00:06:18,360
+so let's go ahead and take this and turn
+
+177
+00:06:16,120 --> 00:06:20,800
+it into a few masks that we can use so
+
+178
+00:06:18,360 --> 00:06:22,840
+let's use a remap we're going to drag
+
+179
+00:06:20,800 --> 00:06:25,160
+our low end all the way up and then
+
+180
+00:06:22,840 --> 00:06:27,880
+complement the ramp so that gives us the
+
+181
+00:06:25,160 --> 00:06:29,639
+outermost edge of the circle so anything
+
+182
+00:06:27,880 --> 00:06:32,160
+outside of this should be pure white we
+
+183
+00:06:29,639 --> 00:06:34,039
+can duplicate this and then if we shift
+
+184
+00:06:32,160 --> 00:06:36,639
+and click on both of these points and
+
+185
+00:06:34,039 --> 00:06:38,880
+drag them all the way over to the start
+
+186
+00:06:36,639 --> 00:06:41,840
+that will give us the center so we now
+
+187
+00:06:38,880 --> 00:06:44,280
+have the outside and the center and
+
+188
+00:06:41,840 --> 00:06:46,199
+let's also find that ring that gradient
+
+189
+00:06:44,280 --> 00:06:48,400
+over there so to get the gradient we'll
+
+190
+00:06:46,199 --> 00:06:50,160
+once again duplicate this ramp over and
+
+191
+00:06:48,400 --> 00:06:52,720
+the shape that will give us that is to
+
+192
+00:06:50,160 --> 00:06:54,280
+Simply add two points at the start
+
+193
+00:06:52,720 --> 00:06:55,800
+reducing this one to a value close to
+
+194
+00:06:54,280 --> 00:06:58,280
+zero and that's going to give us our
+
+195
+00:06:55,800 --> 00:07:00,400
+Third Mask so we now have three masks to
+
+196
+00:06:58,280 --> 00:07:02,879
+work with so we have our tile pattern
+
+197
+00:07:00,400 --> 00:07:05,160
+that's being sampled up here and the
+
+198
+00:07:02,879 --> 00:07:08,000
+three masks down here so let's put our
+
+199
+00:07:05,160 --> 00:07:10,560
+three masks into a network box and we
+
+200
+00:07:08,000 --> 00:07:12,240
+can call this masks we will add three
+
+201
+00:07:10,560 --> 00:07:14,039
+outputs to this each one of them just
+
+202
+00:07:12,240 --> 00:07:18,039
+being
+
+203
+00:07:14,039 --> 00:07:21,120
+mono dive inside add an output node plug
+
+204
+00:07:18,039 --> 00:07:25,400
+each one in then go uper level and as we
+
+205
+00:07:21,120 --> 00:07:30,000
+can see output one is Alter output two
+
+206
+00:07:25,400 --> 00:07:31,599
+is inner and output three is ring so now
+
+207
+00:07:30,000 --> 00:07:34,879
+we have our three masks all from a
+
+208
+00:07:31,599 --> 00:07:37,199
+single subnet and now we can take this
+
+209
+00:07:34,879 --> 00:07:40,280
+and we can do a multiply where we
+
+210
+00:07:37,199 --> 00:07:42,919
+multiply it by the ring
+
+211
+00:07:40,280 --> 00:07:44,599
+mask so that cleans up our tiles quite
+
+212
+00:07:42,919 --> 00:07:46,840
+nicely the only other thing I'm going to
+
+213
+00:07:44,599 --> 00:07:47,520
+do is on the tile pattern just increase
+
+214
+00:07:46,840 --> 00:07:50,560
+the
+
+215
+00:07:47,520 --> 00:07:52,479
+inser I think that looks a bit better
+
+216
+00:07:50,560 --> 00:07:54,479
+and one other thing if your tiling isn't
+
+217
+00:07:52,479 --> 00:07:56,000
+working correctly you can also go down
+
+218
+00:07:54,479 --> 00:07:58,080
+to the multiply constant that we're
+
+219
+00:07:56,000 --> 00:07:59,879
+using for the radial ramp and just set
+
+220
+00:07:58,080 --> 00:08:03,319
+this to an odd value something like
+
+221
+00:07:59,879 --> 00:08:06,159
+three or five and that tends to fix it
+
+222
+00:08:03,319 --> 00:08:07,840
+so now we have a perfect tile okay so
+
+223
+00:08:06,159 --> 00:08:09,759
+let's take this tile and do something
+
+224
+00:08:07,840 --> 00:08:11,400
+interesting with it looking at this I
+
+225
+00:08:09,759 --> 00:08:13,440
+think it would be cool if we had some
+
+226
+00:08:11,400 --> 00:08:15,560
+sort of emblem or symbol in the middle
+
+227
+00:08:13,440 --> 00:08:17,680
+and so we can rasterize some geometry to
+
+228
+00:08:15,560 --> 00:08:20,319
+put in the middle of that what we'll do
+
+229
+00:08:17,680 --> 00:08:22,000
+is a s import and inside of the S import
+
+230
+00:08:20,319 --> 00:08:24,560
+let's just go ahead and drop some sort
+
+231
+00:08:22,000 --> 00:08:26,879
+of geometry we can use a rubber toy for
+
+232
+00:08:24,560 --> 00:08:29,520
+this and then we can go upper level and
+
+233
+00:08:26,879 --> 00:08:31,360
+rasterize it so we'll use a rasterize
+
+234
+00:08:29,520 --> 00:08:33,120
+set up this is going to set up the
+
+235
+00:08:31,360 --> 00:08:34,719
+required inputs for a rasterized
+
+236
+00:08:33,120 --> 00:08:37,159
+geometry then we can rasterize our
+
+237
+00:08:34,719 --> 00:08:38,719
+geometry and we have that by default it
+
+238
+00:08:37,159 --> 00:08:40,440
+gives us the alpha but that's not what
+
+239
+00:08:38,719 --> 00:08:42,000
+we're going to be using but what we
+
+240
+00:08:40,440 --> 00:08:43,519
+actually want to focus on right now is
+
+241
+00:08:42,000 --> 00:08:45,480
+the framing of this the reason it's
+
+242
+00:08:43,519 --> 00:08:47,720
+framed so strangely is because it goes
+
+243
+00:08:45,480 --> 00:08:50,320
+from the netive one to one space so all
+
+244
+00:08:47,720 --> 00:08:53,000
+we have to do is use a match size plug
+
+245
+00:08:50,320 --> 00:08:55,240
+this in over here go up a level and it
+
+246
+00:08:53,000 --> 00:08:57,279
+should now fit into that box we can also
+
+247
+00:08:55,240 --> 00:08:59,040
+use scale to fit that will allow us to
+
+248
+00:08:57,279 --> 00:09:00,160
+adjust the size using the target size
+
+249
+00:08:59,040 --> 00:09:02,040
+over here
+
+250
+00:09:00,160 --> 00:09:04,160
+and that will fit more closely towards
+
+251
+00:09:02,040 --> 00:09:05,959
+the center I'm also going to rotate this
+
+252
+00:09:04,160 --> 00:09:09,320
+Rober toy by 90 so that we're looking
+
+253
+00:09:05,959 --> 00:09:10,880
+from the top and now we have that but we
+
+254
+00:09:09,320 --> 00:09:12,560
+don't want just an alpha it would be
+
+255
+00:09:10,880 --> 00:09:14,640
+nice if we had depth so let's go to our
+
+256
+00:09:12,560 --> 00:09:17,560
+rasterized Geo quick setup add depth
+
+257
+00:09:14,640 --> 00:09:19,040
+from I and then we want to equalize that
+
+258
+00:09:17,560 --> 00:09:22,000
+just to make sure that the range is in a
+
+259
+00:09:19,040 --> 00:09:24,800
+usable range there we go so we have our
+
+260
+00:09:22,000 --> 00:09:26,640
+tiles and we have Flippy and I think it
+
+261
+00:09:24,800 --> 00:09:28,760
+would be cool if we added a ring around
+
+262
+00:09:26,640 --> 00:09:32,440
+Flippy and then put him on the inside of
+
+263
+00:09:28,760 --> 00:09:34,120
+this so go ahead and use an SDF shape
+
+264
+00:09:32,440 --> 00:09:36,680
+the basic Circle will be fine and we'll
+
+265
+00:09:34,120 --> 00:09:38,920
+be using an SDF to Mono setting the
+
+266
+00:09:36,680 --> 00:09:41,320
+operation type to onion skin to get an
+
+267
+00:09:38,920 --> 00:09:43,240
+outline and then reducing the iso offset
+
+268
+00:09:41,320 --> 00:09:44,959
+to shrink it down then we can do a
+
+269
+00:09:43,240 --> 00:09:47,120
+maximum operation between these two
+
+270
+00:09:44,959 --> 00:09:49,320
+between monu and Flippy and there we
+
+271
+00:09:47,120 --> 00:09:51,959
+have a nice little badge that we can now
+
+272
+00:09:49,320 --> 00:09:53,640
+put in the middle of each one of these
+
+273
+00:09:51,959 --> 00:09:55,920
+so of course we can put them together
+
+274
+00:09:53,640 --> 00:09:57,480
+already but I'm going to show you a
+
+275
+00:09:55,920 --> 00:09:59,560
+different way so that we can ensure that
+
+276
+00:09:57,480 --> 00:10:01,800
+these two streams are separate until we
+
+277
+00:09:59,560 --> 00:10:03,440
+want them merged together the thing that
+
+278
+00:10:01,800 --> 00:10:05,640
+we're going to be doing is another s
+
+279
+00:10:03,440 --> 00:10:08,399
+import over here in this one all we're
+
+280
+00:10:05,640 --> 00:10:11,279
+going to do is place a grid on the XY
+
+281
+00:10:08,399 --> 00:10:14,160
+plane with a size of 2x two and just
+
+282
+00:10:11,279 --> 00:10:16,000
+three rows and three columns like that
+
+283
+00:10:14,160 --> 00:10:19,519
+if we go up a level we can now use a
+
+284
+00:10:16,000 --> 00:10:20,959
+stamp point and we're going to stamp our
+
+285
+00:10:19,519 --> 00:10:23,760
+tiles down
+
+286
+00:10:20,959 --> 00:10:25,399
+here and you'll see that they end up
+
+287
+00:10:23,760 --> 00:10:27,160
+quite small so we can increase the size
+
+288
+00:10:25,399 --> 00:10:29,519
+to something like
+
+289
+00:10:27,160 --> 00:10:32,959
+0.5 so this one is going to be our our
+
+290
+00:10:29,519 --> 00:10:35,920
+tile stamp now let's also do a stamp for
+
+291
+00:10:32,959 --> 00:10:38,399
+our rubber toy so we'll plug this in
+
+292
+00:10:35,920 --> 00:10:40,079
+over here and we'll obviously want this
+
+293
+00:10:38,399 --> 00:10:41,839
+a lot smaller and it will be difficult
+
+294
+00:10:40,079 --> 00:10:43,839
+to compare so let's do a maximum
+
+295
+00:10:41,839 --> 00:10:46,120
+operation between these
+
+296
+00:10:43,839 --> 00:10:48,000
+two so that we can more clearly see what
+
+297
+00:10:46,120 --> 00:10:51,160
+we're doing and then just reduce the
+
+298
+00:10:48,000 --> 00:10:53,600
+size for our emblems just until they
+
+299
+00:10:51,160 --> 00:10:56,959
+foit into the middle like that and we
+
+300
+00:10:53,600 --> 00:10:58,440
+can rename that stamp to emblem stamp
+
+301
+00:10:56,959 --> 00:10:59,800
+and then the last thing that we want is
+
+302
+00:10:58,440 --> 00:11:01,480
+just the mask for the
+
+303
+00:10:59,800 --> 00:11:03,720
+because it'll be extremely useful having
+
+304
+00:11:01,480 --> 00:11:07,040
+a mask for each one of these so we'll do
+
+305
+00:11:03,720 --> 00:11:09,720
+one for the ring stamp so we'll grab the
+
+306
+00:11:07,040 --> 00:11:11,440
+ring and we'll stamp that making sure
+
+307
+00:11:09,720 --> 00:11:13,240
+that the size of this is the same as the
+
+308
+00:11:11,440 --> 00:11:15,519
+size on our tile stamp so once again
+
+309
+00:11:13,240 --> 00:11:17,839
+just copying the parameter for scale
+
+310
+00:11:15,519 --> 00:11:20,680
+pasting it down here so now those two
+
+311
+00:11:17,839 --> 00:11:23,519
+match perfectly that will be our ring
+
+312
+00:11:20,680 --> 00:11:26,279
+mask stamp duplicate this
+
+313
+00:11:23,519 --> 00:11:29,880
+down and let's also just take the entire
+
+314
+00:11:26,279 --> 00:11:33,920
+thing as a stamp just like that
+
+315
+00:11:29,880 --> 00:11:35,480
+and we can call this Islands stamp now
+
+316
+00:11:33,920 --> 00:11:37,800
+again it would be nice to have these all
+
+317
+00:11:35,480 --> 00:11:39,480
+into a single Network let's just drop a
+
+318
+00:11:37,800 --> 00:11:41,760
+null so that it automatically creates
+
+319
+00:11:39,480 --> 00:11:44,920
+our outputs for us so grab the stamps
+
+320
+00:11:41,760 --> 00:11:48,560
+and just plug them in here so just click
+
+321
+00:11:44,920 --> 00:11:51,800
+and drag over here create a subnet and
+
+322
+00:11:48,560 --> 00:11:53,839
+the first input we can rename to emblem
+
+323
+00:11:51,800 --> 00:11:57,120
+as that's what's coming in the second
+
+324
+00:11:53,839 --> 00:11:57,120
+input is our ring
+
+325
+00:11:57,880 --> 00:12:03,839
+mask how the third input is our tiles
+
+326
+00:12:01,800 --> 00:12:06,839
+and that means that the last one is our
+
+327
+00:12:03,839 --> 00:12:08,959
+outer mask now these aren't as important
+
+328
+00:12:06,839 --> 00:12:12,079
+as our outputs so let's sort those out
+
+329
+00:12:08,959 --> 00:12:15,720
+our foreground is our emblem stamp
+
+330
+00:12:12,079 --> 00:12:20,920
+second input ring stamp third
+
+331
+00:12:15,720 --> 00:12:23,560
+input tile stamp fourth output Island
+
+332
+00:12:20,920 --> 00:12:26,120
+mask and just like that we now have our
+
+333
+00:12:23,560 --> 00:12:29,240
+outputs so we can now delete this
+
+334
+00:12:26,120 --> 00:12:30,680
+null okay so now we have this and
+
+335
+00:12:29,240 --> 00:12:33,040
+because we have all of these masks it's
+
+336
+00:12:30,680 --> 00:12:37,279
+really easy for us to do further Blends
+
+337
+00:12:33,040 --> 00:12:38,880
+so let's use a tile pattern right here
+
+338
+00:12:37,279 --> 00:12:40,279
+this one is going to be a different
+
+339
+00:12:38,880 --> 00:12:43,160
+pattern we can do something like
+
+340
+00:12:40,279 --> 00:12:46,160
+Windmill and then we're going to use a
+
+341
+00:12:43,160 --> 00:12:48,480
+blend we're going to blend with this as
+
+342
+00:12:46,160 --> 00:12:50,639
+our background and the second tile as
+
+343
+00:12:48,480 --> 00:12:52,279
+our foreground and then we can use the
+
+344
+00:12:50,639 --> 00:12:54,760
+mask that we created so we have the
+
+345
+00:12:52,279 --> 00:12:56,959
+island mask to use as a mask over here
+
+346
+00:12:54,760 --> 00:12:59,880
+and I mixed up the inputs so just swap
+
+347
+00:12:56,959 --> 00:13:03,600
+those around like that if you want you
+
+348
+00:12:59,880 --> 00:13:06,079
+can use a dilate or erode that will add
+
+349
+00:13:03,600 --> 00:13:09,079
+a ring around each one we can remove the
+
+350
+00:13:06,079 --> 00:13:11,079
+soft Edge and reduce that radius right
+
+351
+00:13:09,079 --> 00:13:13,360
+so it's a bit more distinct next let's
+
+352
+00:13:11,079 --> 00:13:15,160
+add some patterns in between these and a
+
+353
+00:13:13,360 --> 00:13:17,240
+cool way to do that is by grabbing this
+
+354
+00:13:15,160 --> 00:13:20,360
+island mask that we have right here
+
+355
+00:13:17,240 --> 00:13:22,880
+using a blur pushing that blur up to
+
+356
+00:13:20,360 --> 00:13:24,959
+something like 0.1 so it's quite a large
+
+357
+00:13:22,880 --> 00:13:26,600
+blur and then we can use a remap and the
+
+358
+00:13:24,959 --> 00:13:28,839
+nice thing about this is that we can
+
+359
+00:13:26,600 --> 00:13:31,160
+close in on a particular range so we can
+
+360
+00:13:28,839 --> 00:13:33,199
+bring this all the way in over here
+
+361
+00:13:31,160 --> 00:13:35,399
+bring up that low end and we can flip
+
+362
+00:13:33,199 --> 00:13:37,600
+that if we want the inverse and then we
+
+363
+00:13:35,399 --> 00:13:40,920
+can do a separate patterning over there
+
+364
+00:13:37,600 --> 00:13:42,680
+so if we were to do another tile let's
+
+365
+00:13:40,920 --> 00:13:47,199
+make this one Hopscotch and once again
+
+366
+00:13:42,680 --> 00:13:48,800
+we'll blend blending these two together
+
+367
+00:13:47,199 --> 00:13:52,079
+and for this one we'll use the mask
+
+368
+00:13:48,800 --> 00:13:52,959
+again so drag that mask in and correct
+
+369
+00:13:52,079 --> 00:13:55,279
+our
+
+370
+00:13:52,959 --> 00:13:57,880
+inputs and now it would be nice to have
+
+371
+00:13:55,279 --> 00:14:00,920
+a line around each of those as well so
+
+372
+00:13:57,880 --> 00:14:04,519
+we can use a dilate and erod removing
+
+373
+00:14:00,920 --> 00:14:06,440
+the soft Edge dilating it in and then
+
+374
+00:14:04,519 --> 00:14:08,839
+using a difference so we find the
+
+375
+00:14:06,440 --> 00:14:11,399
+difference between the two of
+
+376
+00:14:08,839 --> 00:14:13,160
+these and that will give us that outline
+
+377
+00:14:11,399 --> 00:14:15,480
+and if we want we can subtract it from
+
+378
+00:14:13,160 --> 00:14:15,480
+what we
+
+379
+00:14:16,240 --> 00:14:22,839
+have so subtract over there and that
+
+380
+00:14:20,480 --> 00:14:25,240
+gives us those outlines which we can of
+
+381
+00:14:22,839 --> 00:14:26,880
+course adjust now it's all about getting
+
+382
+00:14:25,240 --> 00:14:28,440
+creative when it comes to actually
+
+383
+00:14:26,880 --> 00:14:31,000
+adjusting all of this and so what I've
+
+384
+00:14:28,440 --> 00:14:32,320
+shown you is is most of this tutorial
+
+385
+00:14:31,000 --> 00:14:33,920
+from here it's just going to be once
+
+386
+00:14:32,320 --> 00:14:35,560
+again adding variation but the main
+
+387
+00:14:33,920 --> 00:14:37,240
+thing that I wanted to show you is how
+
+388
+00:14:35,560 --> 00:14:39,360
+we can start to implement a bunch of
+
+389
+00:14:37,240 --> 00:14:41,880
+different systems together and do things
+
+390
+00:14:39,360 --> 00:14:43,600
+like UV warping and stamping of
+
+391
+00:14:41,880 --> 00:14:45,720
+particular inputs to get really
+
+392
+00:14:43,600 --> 00:14:47,920
+interesting results so already if you
+
+393
+00:14:45,720 --> 00:14:50,639
+just put this into a preview material
+
+394
+00:14:47,920 --> 00:14:53,240
+and use this as the height increasing
+
+395
+00:14:50,639 --> 00:14:54,639
+divisions reducing the height you can
+
+396
+00:14:53,240 --> 00:14:56,680
+see that we already have some very
+
+397
+00:14:54,639 --> 00:14:58,560
+interesting patterning going on one
+
+398
+00:14:56,680 --> 00:15:00,399
+thing is that you'll see that your depth
+
+399
+00:14:58,560 --> 00:15:02,519
+over there is inverted on all of your
+
+400
+00:15:00,399 --> 00:15:04,240
+emblems and that's simply because depth
+
+401
+00:15:02,519 --> 00:15:06,240
+is lower when something is closer to the
+
+402
+00:15:04,240 --> 00:15:09,040
+camera and all we have to do to correct
+
+403
+00:15:06,240 --> 00:15:11,240
+that is use a remap flip the ramp around
+
+404
+00:15:09,040 --> 00:15:12,600
+and add something on the Zero end just
+
+405
+00:15:11,240 --> 00:15:14,079
+to make sure the background remains
+
+406
+00:15:12,600 --> 00:15:15,959
+black you'll see that if we don't have
+
+407
+00:15:14,079 --> 00:15:19,000
+it it's white we want the background to
+
+408
+00:15:15,959 --> 00:15:21,079
+be black and now the part closest to
+
+409
+00:15:19,000 --> 00:15:23,199
+camera stands out the most you can also
+
+410
+00:15:21,079 --> 00:15:25,199
+increase your input ranges so if you
+
+411
+00:15:23,199 --> 00:15:26,560
+want that emblem to stand out the most
+
+412
+00:15:25,199 --> 00:15:29,079
+you can increase the output Max to
+
+413
+00:15:26,560 --> 00:15:30,519
+something like three or four and you'll
+
+414
+00:15:29,079 --> 00:15:32,440
+see that it stands out more than
+
+415
+00:15:30,519 --> 00:15:33,839
+everything else so like I said that's
+
+416
+00:15:32,440 --> 00:15:36,360
+most of it but let's go ahead and add
+
+417
+00:15:33,839 --> 00:15:38,639
+some variation one nice thing to do is
+
+418
+00:15:36,360 --> 00:15:40,399
+to use a connectivity segment by
+
+419
+00:15:38,639 --> 00:15:42,240
+connectivity we'll go down here to make
+
+420
+00:15:40,399 --> 00:15:44,360
+our adjustments this will give us unique
+
+421
+00:15:42,240 --> 00:15:47,560
+IDs per tile and we can even use this to
+
+422
+00:15:44,360 --> 00:15:49,360
+generate UVS so we can do UV map by ID
+
+423
+00:15:47,560 --> 00:15:51,079
+and if we plug an ID in you'll see that
+
+424
+00:15:49,360 --> 00:15:53,199
+it gives us what we've had before where
+
+425
+00:15:51,079 --> 00:15:55,720
+each one of these has a Zer to one space
+
+426
+00:15:53,199 --> 00:15:58,639
+UV coordinate we can then use transform
+
+427
+00:15:55,720 --> 00:16:00,720
+UV so UV transform right here plugging
+
+428
+00:15:58,639 --> 00:16:02,880
+this into first input and our IDs into
+
+429
+00:16:00,720 --> 00:16:05,319
+the seed going down to the rotation
+
+430
+00:16:02,880 --> 00:16:09,920
+giving them random rotations taking that
+
+431
+00:16:05,319 --> 00:16:12,920
+using a ramp mono as well as a UV sample
+
+432
+00:16:09,920 --> 00:16:15,240
+to take our samples and Sample our ramp
+
+433
+00:16:12,920 --> 00:16:17,519
+this is going to give us those unique
+
+434
+00:16:15,240 --> 00:16:19,279
+gradients per tile and you will see that
+
+435
+00:16:17,519 --> 00:16:20,600
+it's being cut off and repeated that's
+
+436
+00:16:19,279 --> 00:16:22,959
+simply because some of these are ending
+
+437
+00:16:20,600 --> 00:16:25,240
+up too small so you can go and reduce
+
+438
+00:16:22,959 --> 00:16:26,880
+the uniform scale so that we end up with
+
+439
+00:16:25,240 --> 00:16:29,160
+that and that's going to be a great
+
+440
+00:16:26,880 --> 00:16:31,880
+thing to multiply with our subtraction
+
+441
+00:16:29,160 --> 00:16:34,560
+over here so we can multiply our
+
+442
+00:16:31,880 --> 00:16:37,040
+height by this unique tiling that we've
+
+443
+00:16:34,560 --> 00:16:38,959
+done at the bottom and if we take a look
+
+444
+00:16:37,040 --> 00:16:41,720
+at our height now you'll see that each
+
+445
+00:16:38,959 --> 00:16:43,360
+one has a slight variation right so none
+
+446
+00:16:41,720 --> 00:16:45,240
+of these bricks are placed perfectly
+
+447
+00:16:43,360 --> 00:16:47,040
+straight and that is going to look
+
+448
+00:16:45,240 --> 00:16:48,199
+really good when you go to rendering
+
+449
+00:16:47,040 --> 00:16:49,800
+because the light is going to catch the
+
+450
+00:16:48,199 --> 00:16:51,519
+different edges and it's going to add a
+
+451
+00:16:49,800 --> 00:16:53,600
+really good look you can do the same
+
+452
+00:16:51,519 --> 00:16:55,560
+thing when it comes to roughness so if
+
+453
+00:16:53,600 --> 00:16:57,800
+we were to take this we could once again
+
+454
+00:16:55,560 --> 00:17:00,120
+put this into a network and the reason
+
+455
+00:16:57,800 --> 00:17:01,279
+I'm doing this network is because
+
+456
+00:17:00,120 --> 00:17:03,759
+sometimes the only thing that we want to
+
+457
+00:17:01,279 --> 00:17:08,039
+change about what we've done in there is
+
+458
+00:17:03,759 --> 00:17:10,360
+the ID so we can just call this ID to
+
+459
+00:17:08,039 --> 00:17:12,720
+gradient and if we duplicate it we can
+
+460
+00:17:10,360 --> 00:17:15,280
+just dive inside then on our UV
+
+461
+00:17:12,720 --> 00:17:17,480
+transform we can just adjust the seed
+
+462
+00:17:15,280 --> 00:17:19,959
+right so if we go upper level these two
+
+463
+00:17:17,480 --> 00:17:21,480
+are going to give us different outputs
+
+464
+00:17:19,959 --> 00:17:23,760
+that's quite nice because we can use the
+
+465
+00:17:21,480 --> 00:17:25,839
+one for our height and the other one for
+
+466
+00:17:23,760 --> 00:17:28,919
+something like our roughness so let's
+
+467
+00:17:25,839 --> 00:17:32,000
+put that into roughness perhaps also
+
+468
+00:17:28,919 --> 00:17:34,360
+blur our height slightly just to smooth
+
+469
+00:17:32,000 --> 00:17:36,880
+out those edges now let's go in and hit
+
+470
+00:17:34,360 --> 00:17:39,000
+this with some color so we'll use our
+
+471
+00:17:36,880 --> 00:17:40,559
+height to ambient occlusion taking our
+
+472
+00:17:39,000 --> 00:17:44,679
+height map pushing up the height scale
+
+473
+00:17:40,559 --> 00:17:47,080
+slightly taking that using a multiply
+
+474
+00:17:44,679 --> 00:17:48,480
+taking our original height so this is
+
+475
+00:17:47,080 --> 00:17:51,880
+just the one that's a black and white
+
+476
+00:17:48,480 --> 00:17:53,919
+mask taking our height to ambient
+
+477
+00:17:51,880 --> 00:17:55,480
+occlusion and then we can adjust the
+
+478
+00:17:53,919 --> 00:17:58,559
+influence that the ambient occlusion has
+
+479
+00:17:55,480 --> 00:18:01,200
+on this and now we can use a ramp RGB
+
+480
+00:17:58,559 --> 00:18:03,200
+taking this into position bringing up
+
+481
+00:18:01,200 --> 00:18:06,039
+the low end Bringing Down the high end
+
+482
+00:18:03,200 --> 00:18:08,360
+giving it some colors maybe green on the
+
+483
+00:18:06,039 --> 00:18:10,120
+low end to give it a patined look plug
+
+484
+00:18:08,360 --> 00:18:14,080
+that into base color and then let's set
+
+485
+00:18:10,120 --> 00:18:15,480
+this to metallic so metalness up to one
+
+486
+00:18:14,080 --> 00:18:18,480
+and let's see how that looks as a render
+
+487
+00:18:15,480 --> 00:18:20,000
+so just as a refresher we can just do
+
+488
+00:18:18,480 --> 00:18:22,520
+whatever geometry we want over here
+
+489
+00:18:20,000 --> 00:18:25,720
+maybe I'll do a sphere go to the stage
+
+490
+00:18:22,520 --> 00:18:31,520
+level use a scene import so scene import
+
+491
+00:18:25,720 --> 00:18:31,520
+all drop a camera a comma physical
+
+492
+00:18:35,159 --> 00:18:42,960
+Sky a render geometry
+
+493
+00:18:38,480 --> 00:18:46,559
+settings and then choosing our
+
+494
+00:18:42,960 --> 00:18:50,159
+primitive scrolling down enabling dicing
+
+495
+00:18:46,559 --> 00:18:52,080
+setting our dicing and doing a render so
+
+496
+00:18:50,159 --> 00:18:54,280
+if you want the file that was used for
+
+497
+00:18:52,080 --> 00:18:56,080
+the intro image I will be including it
+
+498
+00:18:54,280 --> 00:18:57,679
+for download and you can take a look at
+
+499
+00:18:56,080 --> 00:19:00,000
+what I did there most of it is just
+
+500
+00:18:57,679 --> 00:19:02,400
+layering of very color variation and
+
+501
+00:19:00,000 --> 00:19:03,919
+texture variation and even adjusting
+
+502
+00:19:02,400 --> 00:19:05,679
+height because there are some really
+
+503
+00:19:03,919 --> 00:19:07,799
+easy changes that you can make that
+
+504
+00:19:05,679 --> 00:19:09,679
+really add to this for example where we
+
+505
+00:19:07,799 --> 00:19:11,600
+have our height going in here we can
+
+506
+00:19:09,679 --> 00:19:14,320
+multiply it by any one of the masks that
+
+507
+00:19:11,600 --> 00:19:16,440
+we've had before so if you use something
+
+508
+00:19:14,320 --> 00:19:19,679
+like a multiply grabbing any one of your
+
+509
+00:19:16,440 --> 00:19:20,400
+masks plugging it in over here adjusting
+
+510
+00:19:19,679 --> 00:19:22,200
+the
+
+511
+00:19:20,400 --> 00:19:25,200
+influence you can see that that's an
+
+512
+00:19:22,200 --> 00:19:27,679
+easy way to reduce certain areas Heights
+
+513
+00:19:25,200 --> 00:19:30,720
+and we can even use this down here as a
+
+514
+00:19:27,679 --> 00:19:30,720
+mask for that
+
+515
+00:19:31,520 --> 00:19:38,320
+so that it only applies to certain areas
+
+516
+00:19:34,520 --> 00:19:41,679
+or even invert this mask so
+
+517
+00:19:38,320 --> 00:19:45,440
+invert so that those are still raised we
+
+518
+00:19:41,679 --> 00:19:47,520
+can also use that for an HSV adjust so
+
+519
+00:19:45,440 --> 00:19:50,120
+let's just make an adjustment here say
+
+520
+00:19:47,520 --> 00:19:52,880
+reducing the saturation decreasing the
+
+521
+00:19:50,120 --> 00:19:54,919
+value so it's darker and then using any
+
+522
+00:19:52,880 --> 00:19:59,000
+one of our masks for
+
+523
+00:19:54,919 --> 00:20:01,640
+that perhaps inverting that as well get
+
+524
+00:19:59,000 --> 00:20:01,640
+a
+
+525
+00:20:01,760 --> 00:20:08,480
+minimum with this
+
+526
+00:20:04,960 --> 00:20:09,840
+one and then we can see how that looks
+
+527
+00:20:08,480 --> 00:20:11,600
+and now we've got a really complex
+
+528
+00:20:09,840 --> 00:20:14,720
+pattern that we created with various
+
+529
+00:20:11,600 --> 00:20:16,320
+tiling types as well as with custom UVS
+
+530
+00:20:14,720 --> 00:20:18,080
+that we created ourselves and it looks
+
+531
+00:20:16,320 --> 00:20:19,559
+pretty good so I do hope that you
+
+532
+00:20:18,080 --> 00:20:21,520
+enjoyed this video I do hope that it
+
+533
+00:20:19,559 --> 00:20:23,000
+helped you if you have any questions or
+
+534
+00:20:21,520 --> 00:20:25,000
+comments please feel free to leave them
+
+535
+00:20:23,000 --> 00:20:26,799
+down below I'm most likely to reply to
+
+536
+00:20:25,000 --> 00:20:28,960
+them over on the side effects website or
+
+537
+00:20:26,799 --> 00:20:31,000
+if you're on the oudini academy me
+
+538
+00:20:28,960 --> 00:20:32,799
+Discord but I'll try my best to get to
+
+539
+00:20:31,000 --> 00:20:34,360
+every one of them so thank you for
+
+540
+00:20:32,799 --> 00:20:40,440
+watching I'll be seeing you in the next
+
+541
+00:20:34,360 --> 00:20:40,440
+series coming soon so until then bye
+

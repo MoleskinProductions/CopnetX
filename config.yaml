@@ -1,0 +1,29 @@
+video:
+  fps: 2     # frames per second for sampling (0.5s per frame)
+  max_width: 2560 # optional downscale to speed up OCR
+  roi_source: "auto"  # "auto" | "from_json"
+  roi_json: "/media/frank-martinelli/SSD-001/A1.MK.PxVision/AGENT/copnetx_scaffold/copnetx/data/rois.example.json"        # if roi_source == from_json, path to roi file with pane bboxes
+
+agents:
+  vision_model: "qwen2.5vl:7b"      # Ollama tag (adjust to your installed models)
+  reasoner_model: "llama3.1:8b"
+  structure_model: "llama3.1:8b"
+  harmonizer_model: "llama3.1:8b"
+
+tools:
+  tesseract_cmd: "tesseract"  # override with full path if needed
+  ffmpeg_cmd: "ffmpeg"        # override with full path if needed
+
+limits:
+  max_iters: 3
+  densify_fps: 3.0
+
+paths:
+  workdir: ".copnetx"
+  out_graph: "graph.json"
+
+thresholds:
+  ocr_conf_min: 20
+  match_thresh: 0.2
+  iou_thresh: 0.08
+  max_miss: 25

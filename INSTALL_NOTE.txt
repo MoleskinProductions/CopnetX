@@ -1,0 +1,6 @@
+This patch adds OpenCV usage.
+Install it if needed:
+    pip install opencv-python-headless
+
+Then reinstall the package:
+    pip install -e .

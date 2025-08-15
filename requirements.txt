@@ -1,0 +1,16 @@
+opencv-python>=4.10.0
+numpy>=1.26.0
+pydantic>=2.8.0
+networkx>=3.3
+pytesseract>=0.3.10
+Pillow>=10.3.0
+tqdm>=4.66.0
+langchain>=0.2.13
+langchain-core>=0.2.36
+langchain-community>=0.2.12
+langgraph>=0.2.34
+srt>=3.5.3
+typer>=0.12.3
+rich>=13.7.1
+orjson>=3.10.7
+ollama>=0.3.0

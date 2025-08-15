@@ -1,0 +1,60 @@
+{
+    "directed": true,
+    "multigraph": false,
+    "graph": {
+        "created_at": 1755051531.4427693
+    },
+    "nodes": [
+        {
+            "uid": "32",
+            "name": "ia.",
+            "node_type": null,
+            "ports_in": [],
+            "ports_out": [],
+            "position": null,
+            "bbox": [
+                0,
+                21,
+                447,
+                253
+            ],
+            "parameters": {},
+            "life": [
+                817,
+                817
+            ],
+            "confidence": 49.5
+        },
+        {
+            "uid": "netbox_0",
+            "name": "Transcript Summary",
+            "node_type": "netbox",
+            "ports_in": [],
+            "ports_out": [],
+            "position": null,
+            "bbox": null,
+            "parameters": {},
+            "life": null,
+            "confidence": 0.0
+        }
+    ],
+    "links": [
+        {
+            "source": "netbox_0",
+            "target": "32",
+            "etype": "netbox",
+            "label": null,
+            "attributes": {}
+        }
+    ],
+    "notes": [
+        {
+            "uid": "note_transcript",
+            "text": "let's continue our introduction to\ncernus by looking at how we can export\ntextures for use in other\napplications so as always this project\nfile will be available on patreon but we\nset up this setup in the last video we\ntook a look at how we can import Stop\ninformation into cops and use that to\nbuild different things like our height\nchannel that we have here so we'll use\nthis as a demonstration uh so you may\nwant to export textures for use in other\napplications maybe you're creating\nbespoke textures for individual models\nor you know maybe you just want to use\num your textures for use in other\napplications whatever it may be you need\nto know how to export the textures from\nCopernicus personally I think that there\nthere's a big uh benefit to rendering\ninside of Houdini that's my personal\npreference and the reason for that is\nyou have access to all of the stuff\ninside of Houdini you don't have to you\nknow reexport stuff and especially with\ncernus you can leverage all the\nprocedurality of Houdini without having\nto bake anything out so if you want to\nstay in Houdini if you have any desire\nto stay in Houdini then I i' highly\nrecommend it but there are cases where\nyou need to export stuff so we'll take a\nlook at how we can do that so for\norganizational purposes I'm going to\ndrop down a\nnull you don't have to do this but in my\nopinion this is the the best way to go\nabout it so we'll take our ramp this is\ngoing to be our height output here so\nwe'll wire this into our null and then\nlet's rename our null to height and how\nwe go about exporting textures is by\nusing the W image output now I'm going\nto start off by saying as far as I know\nthere is no way to just export um all of\nthe textures all at once you have to\ncreate a bunch of these Rob inputs or\nRob image outputs and you know create\neverything yourself I really hope that\nin the future they take this preview\nmaterial and give us an option to Output\nall of the inputs that are wired in that\nwould be super super nice and hopefully\nthat's something that they're looking at\nbut as far as right now that's not an\noption that they are are giving us so we\nhave to use these R image outputs and\nthe way that we're going to use this\nwe're going to take this null we're\ngoing to copy this null and we're just",
+            "bbox": null,
+            "attached_to": [
+                "32"
+            ]
+        }
+    ]
+}
